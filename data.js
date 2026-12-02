@@ -1,9 +1,9 @@
 const marketData = {
-    "update_time": "2026/12/01 03:47",
+    "update_time": "2026/12/02 11:44",
     "data_date": "未知",
     "net_buy": {
-        "value": "法人連線異常",
-        "color": "gray"
+        "value": "+265.44 億",
+        "color": "red"
     },
     "oi_total": {
         "value": "金鑰無效或被拒",
