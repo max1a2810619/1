@@ -1,42 +1,799 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<html lang="zh-Hant"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>台股 30/45/60 均線戰情室</title>
   <style>
     :root {
       --bg: #0B1120;
       --card: #111827;
-      --border: #1F2937;
-      --inner: #0F172A;
-      --inner-2: #162032;
+      --card-2: #151F32;
+      --inner: #0D1424;
+      --border: #26334D;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --amber: #FBBF24;
-      --amber-text: #111827;
-      --red: #EF4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --green: #10B981;
-      --green-soft: rgba(16, 185, 129, 0.14);
+      --red-btn: #E11D48;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --up: #F87171;
+      --up-soft: rgba(248, 113, 113, 0.14);
+      --down: #34D399;
+      --down-soft: rgba(52, 211, 153, 0.14);
       --sky: #0EA5E9;
-      --amber-soft: rgba(251, 191, 36, 0.14);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      padding: 12px 12px 36px;
+      padding: 12px 12px 40px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 500px;
+    .app {
+      max-width: 480px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -49,15 +806,15 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 100;
+      z-index: 120;
       background: #1E293B;
       color: var(--text);
-      border: 1px solid #334155;
+      border: 1px solid #3B4C6B;
       border-radius: 12px;
       padding: 9px 14px;
       font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       max-width: 92vw;
       display: none;
     }
@@ -69,60 +826,58 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 2px;
+      padding: 2px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
-    .logo-ring {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid var(--amber);
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(14, 165, 233, 0.18));
+    .badge-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--amber);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(225, 29, 72, 0.18));
+      color: var(--amber);
+      font-size: 10px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--amber);
       flex-shrink: 0;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
     .title {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
+      font-size: 15px;
+      font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .header-actions {
+    .hdr-btns {
       display: flex;
-      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
-    .pill-btn {
-      border: 1px solid #334155;
-      background: var(--inner-2);
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--card-2);
       color: var(--text);
-      border-radius: 999px;
-      padding: 7px 10px;
+      border-radius: 10px;
+      padding: 7px 9px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .pill-btn.sky {
+    .btn-pill.sky {
       background: var(--sky);
       border-color: var(--sky);
-      color: #FFFFFF;
+      color: #FFF;
     }
-    .pill-btn:active { transform: scale(0.97); }
+    .btn-pill:active { transform: scale(0.97); }
 
     /* Cards */
     .card {
@@ -131,47 +886,45 @@
       border-radius: 16px;
       padding: 14px;
     }
-    .card-accent {
-      border-top-width: 3px;
-    }
-    .card-accent.buy { border-top-color: var(--red); }
-    .card-accent.sell { border-top-color: var(--green); }
-    .card-accent.watch { border-top-color: var(--amber); }
-    .card-accent.hold { border-top-color: #64748B; }
+    .card.accent-buy { border-top: 3px solid var(--up); }
+    .card.accent-sell { border-top: 3px solid var(--down); }
+    .card.accent-watch { border-top: 3px solid var(--amber); }
+    .card.accent-hold { border-top: 3px solid #64748B; }
 
-    /* Card 1: Market Filter */
-    .mkt-top {
+    .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
-    .card-label {
+    .sec-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
     }
-    .badge {
+    .tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding: 3px 8px;
       border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
     }
-    .badge.bear { background: var(--green-soft); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
-    .badge.bull { background: var(--red-soft); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .badge.slate { background: #1E293B; color: #CBD5E1; border: 1px solid #334155; }
+    .tag.bull { background: var(--up-soft); color: var(--up); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .tag.bear { background: var(--down-soft); color: var(--down); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .tag.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .tag.slate { background: #1E293B; color: #CBD5E1; border: 1px solid #334155; }
 
-    .mkt-desc {
+    /* Market Filter */
+    .mkt-info {
       font-size: 12px;
       color: var(--muted);
       margin: 0 0 10px;
+      font-variant-numeric: tabular-nums;
     }
     .regime-row {
       display: flex;
@@ -179,9 +932,9 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .regime-row span { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
+    .regime-row span { font-size: 11.5px; color: var(--muted); }
     .regime-btn {
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       background: var(--inner);
       color: var(--muted);
       border-radius: 999px;
@@ -193,64 +946,64 @@
     .regime-btn.active {
       background: var(--amber);
       border-color: var(--amber);
-      color: var(--amber-text);
+      color: #0B1120;
     }
 
-    /* Card 2: Inputs */
-    .sec-title {
+    /* Inputs */
+    .field-title {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: #E2E8F0;
-      margin: 0 0 8px;
+      margin: 0 0 7px;
     }
     .search-row {
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
     }
-    .input-wrap {
+    .input-box {
       position: relative;
       flex: 1;
       min-width: 0;
     }
-    .text-input {
+    input[type="text"], input[type="number"], select {
       width: 100%;
       background: var(--inner);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
-      padding: 10px 88px 10px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 12px;
       outline: none;
     }
-    .text-input:focus { border-color: var(--amber); }
-    .text-input.plain {
-      padding: 8px 10px;
-      font-size: 13.5px;
-      font-weight: 600;
+    input:focus, select:focus { border-color: var(--amber); }
+    #tickerInput {
+      font-size: 16px;
+      font-weight: 800;
+      padding-right: 88px;
     }
-    .name-chip {
+    .name-badge {
       position: absolute;
       right: 8px;
       top: 50%;
       transform: translateY(-50%);
       background: var(--amber-soft);
       color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 8px;
       padding: 2px 7px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       max-width: 78px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
     }
-    .btn-diagnose {
-      background: var(--red);
-      color: #FFFFFF;
+    .btn-red {
+      background: var(--red-btn);
+      color: #FFF;
       border: none;
       border-radius: 12px;
       padding: 0 15px;
@@ -260,43 +1013,42 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .btn-diagnose:active { transform: scale(0.97); }
-    .btn-diagnose:disabled { opacity: 0.6; }
+    .btn-red:disabled { opacity: 0.6; }
+    .btn-red:active { transform: scale(0.97); }
 
-    .quick-row {
+    .chips {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 6px;
       margin-bottom: 12px;
     }
-    .quick-label { font-size: 11.5px; color: var(--muted); }
-    .quick-pill {
-      border: 1px solid #334155;
-      background: var(--inner-2);
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card-2);
       color: #E2E8F0;
       border-radius: 999px;
-      padding: 4px 9px;
+      padding: 5px 9px;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .quick-pill.active {
+    .chip.active {
       border-color: var(--amber);
       color: var(--amber);
+      background: rgba(245, 158, 11, 0.1);
     }
 
-    .seg-grid {
+    .lv-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: var(--inner);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 5px;
       margin-bottom: 10px;
     }
-    .seg-btn {
+    .lv-btn {
       border: none;
       background: transparent;
       color: #CBD5E1;
@@ -307,18 +1059,18 @@
       cursor: pointer;
       text-align: center;
     }
-    .seg-btn small {
+    .lv-btn small {
       display: block;
       font-size: 10px;
       font-weight: 600;
       color: var(--muted);
       margin-top: 1px;
     }
-    .seg-btn.active {
+    .lv-btn.active {
       background: var(--amber);
-      color: var(--amber-text);
+      color: #0B1120;
     }
-    .seg-btn.active small { color: #334155; }
+    .lv-btn.active small { color: #334155; }
 
     .cost-row {
       display: flex;
@@ -327,143 +1079,145 @@
       margin-bottom: 10px;
     }
     .cost-row label {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
+      font-weight: 700;
       white-space: nowrap;
-      font-weight: 600;
+    }
+    .cost-row input {
+      padding: 8px 10px;
+      font-size: 14px;
     }
 
-    .action-footer {
+    .ctrl-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 8px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
-    .btn-watch {
-      border: 1px solid #334155;
-      background: var(--inner-2);
+    .btn-star {
+      border: 1px solid var(--border);
+      background: var(--card-2);
       color: #FDE68A;
       border-radius: 10px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .src-badge {
+    .src-tag {
       font-size: 11px;
       color: var(--muted);
       background: var(--inner);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px 8px;
-      max-width: 100%;
     }
 
-    /* Card 3: Result */
-    .res-head {
+    /* Result Card */
+    .core-banner {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FDE68A;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .res-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 6px;
     }
-    .res-title {
-      font-size: 19px;
-      font-weight: 900;
-      margin: 0;
-    }
-    .res-tags {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .price-row {
+    .res-name { font-size: 19px; font-weight: 900; margin: 0; }
+    .res-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .price-line {
       display: flex;
       align-items: baseline;
       gap: 10px;
       margin-bottom: 12px;
       font-variant-numeric: tabular-nums;
     }
-    .big-price {
+    .price-big {
       font-size: 28px;
       font-weight: 900;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       line-height: 1;
     }
-    .chg-pill {
+    .chg-box {
       font-size: 12.5px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .up { color: var(--red); }
-    .down { color: var(--green); }
-    .chg-pill.up { background: var(--red-soft); }
-    .chg-pill.down { background: var(--green-soft); }
-    .chg-pill.flat { background: #1E293B; color: #CBD5E1; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .chg-box.up { background: var(--up-soft); }
+    .chg-box.down { background: var(--down-soft); }
+    .chg-box.flat { background: #1E293B; color: #CBD5E1; }
 
-    .action-box {
+    .cmd-box {
       background: var(--inner);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
     }
-    .action-top {
+    .cmd-meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
       font-size: 11.5px;
       color: var(--muted);
       font-weight: 700;
+      margin-bottom: 6px;
     }
-    .pos-arrow {
+    .lv-arrow {
       background: #1E293B;
       color: var(--text);
-      padding: 2px 8px;
       border-radius: 999px;
+      padding: 2px 8px;
       font-size: 11px;
     }
-    .pos-arrow b { color: var(--amber); }
-    .action-headline {
-      font-size: 17px;
+    .lv-arrow b { color: var(--amber); }
+    .cmd-title {
+      font-size: 16.5px;
       font-weight: 900;
       margin: 0 0 6px;
       line-height: 1.35;
     }
-    .action-headline.buy { color: #F87171; }
-    .action-headline.sell { color: #34D399; }
-    .action-headline.watch { color: var(--amber); }
-    .action-headline.hold { color: #E2E8F0; }
-    .action-reason {
+    .cmd-title.buy { color: var(--up); }
+    .cmd-title.sell { color: var(--down); }
+    .cmd-title.watch { color: var(--amber); }
+    .cmd-title.hold { color: #E2E8F0; }
+    .cmd-desc {
       font-size: 12.5px;
       color: #CBD5E1;
       margin: 0;
     }
 
-    /* Risk Card Panel */
-    .risk-panel {
-      background: var(--inner-2);
-      border: 1px solid #263549;
+    /* 6-Row Order & Risk Card */
+    .risk-card {
+      background: var(--card-2);
+      border: 1px solid #2D3D5A;
       border-radius: 14px;
       padding: 12px;
     }
-    .risk-title {
-      font-size: 12.5px;
+    .risk-hdr {
+      font-size: 12px;
       font-weight: 800;
       color: var(--amber);
-      margin: 0 0 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      margin-bottom: 8px;
     }
     .risk-row {
       display: flex;
@@ -471,7 +1225,7 @@
       align-items: flex-start;
       gap: 10px;
       padding: 7px 0;
-      border-bottom: 1px dashed #263549;
+      border-bottom: 1px dashed #2A3852;
       font-size: 12.5px;
     }
     .risk-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -486,59 +1240,74 @@
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      word-break: break-word;
     }
 
-    .note-box {
-      margin-top: 10px;
+    .notice {
+      margin-top: 9px;
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-size: 12px;
-      font-weight: 600;
-      border: 1px solid transparent;
+      font-weight: 700;
     }
-    .note-box.amber { background: var(--amber-soft); color: #FDE68A; border-color: rgba(251, 191, 36, 0.35); }
-    .note-box.red { background: var(--red-soft); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4); }
-    .note-box.slate { background: var(--inner); color: #CBD5E1; border-color: #334155; }
+    .notice.warn { background: var(--amber-soft); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .notice.danger { background: var(--up-soft); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.4); }
+    .notice.info { background: var(--inner); color: #CBD5E1; border: 1px solid var(--border); }
 
-    .error-panel {
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+    .err-box {
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px 12px;
       text-align: center;
     }
-    .error-panel p {
-      margin: 0 0 10px;
+    .err-box p {
+      margin: 0 0 12px;
       font-size: 13px;
+      font-weight: 700;
       color: #FCA5A5;
-      font-weight: 600;
     }
 
-    /* Card 4: Technical Grid */
+    /* Technical Grid & Recent 5D */
     .tech-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 8px;
     }
-    .tech-cell {
+    .tech-item {
       background: var(--inner);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 8px 10px;
       font-variant-numeric: tabular-nums;
     }
     .tech-k { font-size: 11px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px; }
-    .tech-v { font-size: 12.5px; font-weight: 800; color: var(--text); word-break: break-word; }
+    .tech-v { font-size: 12px; font-weight: 800; color: var(--text); word-break: break-word; }
 
-    /* Card 5: Watchlist */
-    .watch-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+    .k-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
+    .k-table th {
+      color: var(--muted);
+      font-weight: 700;
+      padding: 6px 3px;
+      border-bottom: 1px solid var(--border);
+    }
+    .k-table th:first-child, .k-table td:first-child { text-align: left; }
+    .k-table td {
+      padding: 6px 3px;
+      border-bottom: 1px dashed #1E293B;
+      font-weight: 700;
+    }
+    .k-table tr:last-child td { border-bottom: none; }
+
+    /* Watchlist */
     .watch-item {
       display: flex;
       align-items: center;
@@ -546,99 +1315,74 @@
       gap: 8px;
       background: var(--inner);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 9px 10px;
-      margin-bottom: 6px;
+      margin-top: 7px;
     }
-    .watch-item:last-child { margin-bottom: 0; }
-    .watch-main { min-width: 0; flex: 1; cursor: pointer; }
-    .watch-name { font-size: 13px; font-weight: 800; }
-    .watch-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .watch-btns { display: flex; gap: 6px; flex-shrink: 0; }
-    .mini-btn {
-      border: 1px solid #334155;
-      background: var(--inner-2);
-      color: var(--text);
+    .watch-click { flex: 1; min-width: 0; cursor: pointer; }
+    .watch-title { font-size: 13px; font-weight: 800; }
+    .watch-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .btn-del {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: #FCA5A5;
       border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 11px;
+      padding: 5px 9px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .mini-btn.del { color: #FCA5A5; }
 
-    /* Modal */
-    .modal-mask {
+    /* Manual Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      z-index: 80;
-      background: rgba(2, 6, 23, 0.78);
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.8);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
-    .modal-mask.open { display: flex; }
+    .modal-bg.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--card);
       border: 1px solid #334155;
       border-radius: 20px 20px 0 0;
-      padding: 16px 14px 24px;
+      padding: 16px 14px 26px;
     }
-    .modal-head {
+    .modal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
-    .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--amber); }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .check-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 10px 0 12px;
-      font-size: 12.5px;
-    }
-    .check-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .btn-full {
+    .modal-top h3 { margin: 0; font-size: 15.5px; font-weight: 900; color: var(--amber); }
+    .m-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .m-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .m-field label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+    .m-field input, .m-field select { padding: 8px 9px; font-size: 13.5px; }
+    .btn-submit {
       width: 100%;
       background: var(--amber);
-      color: var(--amber-text);
+      color: #0B1120;
       border: none;
       border-radius: 12px;
       padding: 11px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 900;
       cursor: pointer;
+      margin-top: 6px;
     }
 
     .footer {
       text-align: center;
       font-size: 11px;
       color: #64748B;
-      padding: 4px 8px 0;
+      padding: 2px 6px;
     }
     .hidden { display: none !important; }
   </style>
@@ -646,298 +1390,351 @@
 <body>
   <div id="toast" class="toast"></div>
 
-  <div class="container">
-    <!-- Header -->
+  <div class="app">
+    <!-- Top Bar -->
     <header class="header">
       <div class="brand">
-        <div class="logo-ring">30/60</div>
+        <div class="badge-logo">30/60</div>
         <div class="title">台股 30/45/60 均線戰情室</div>
       </div>
-      <div class="header-actions">
-        <button id="btnOpenManual" class="pill-btn" type="button">✏️ 手動輸入看盤數據</button>
-        <button id="btnDownload" class="pill-btn sky" type="button">⬇️ 下載單一 HTML 檔</button>
+      <div class="hdr-btns">
+        <button id="btnManual" class="btn-pill" type="button">✏️ 手動輸入</button>
+        <button id="btnDownload" class="btn-pill sky" type="button">⬇️ 下載 index.html</button>
       </div>
     </header>
 
-    <!-- Card 1: Market Filter -->
+    <!-- Card 1: TAIEX Market Filter -->
     <section class="card">
-      <div class="mkt-top">
-        <span class="card-label">大盤位階濾網（加權指數）</span>
-        <span id="mktBadge" class="badge bear">空頭修正期（上限 1～3 成）</span>
+      <div class="sec-head">
+        <span class="sec-label">大盤位階濾網（加權指數）</span>
+        <span id="mktBadge" class="tag bear">空頭修正期（上限 1～3 成）</span>
       </div>
-      <p id="mktDesc" class="mkt-desc">尚未連線取得加權指數，可手動切換</p>
+      <p id="mktInfo" class="mkt-info">加權 38,437｜20MA 38,970｜60MA 43,282（2026-12-18 盤後）</p>
       <div class="regime-row">
-        <span>切換濾網：</span>
+        <span>手動切換：</span>
         <button class="regime-btn" data-regime="bull" type="button">多頭(8成)</button>
         <button class="regime-btn" data-regime="chop" type="button">震盪(5成)</button>
         <button class="regime-btn active" data-regime="bear" type="button">空頭(3成)</button>
       </div>
     </section>
 
-    <!-- Card 2: Input & Controls -->
+    <!-- Card 2: Stock Query & Position -->
     <section class="card">
-      <div class="sec-title">1. 輸入台股代號（上市櫃／ETF）</div>
+      <div class="field-title">1. 輸入台股代號（上市櫃／ETF）</div>
       <div class="search-row">
-        <div class="input-wrap">
-          <input id="tickerInput" class="text-input" type="text" value="7788" placeholder="例如 7788、00981A" autocapitalize="characters" autocomplete="off" />
-          <span id="nameChip" class="name-chip">松川精密</span>
+        <div class="input-box">
+          <input id="tickerInput" type="text" value="8114" placeholder="例如 8114、7788、00981A" autocapitalize="characters" autocomplete="off">
+          <span id="nameBadge" class="name-badge">振樺電</span>
         </div>
-        <button id="btnDiagnose" class="btn-diagnose" type="button">立即診斷</button>
+        <button id="btnDiagnose" class="btn-red" type="button">立即診斷</button>
       </div>
 
-      <div class="quick-row" id="quickRow">
-        <span class="quick-label">快捷：</span>
-      </div>
+      <div id="quickChips" class="chips"><button type="button" class="chip" data-code="0050">0050 台灣50</button><button type="button" class="chip" data-code="00981A">00981A 統一增長</button><button type="button" class="chip" data-code="2330">2330 台積電</button><button type="button" class="chip" data-code="3030">3030 德律</button><button type="button" class="chip" data-code="4573">4573 高明鐵</button><button type="button" class="chip" data-code="7788">7788 松川精密</button><button type="button" class="chip active" data-code="8114">8114 振樺電</button></div>
 
-      <div class="sec-title">2. 你目前這檔的「已持有水位」？</div>
-      <div class="seg-grid" id="levelGrid">
-        <button class="seg-btn active" data-lv="0" type="button">0成<small>空手</small></button>
-        <button class="seg-btn" data-lv="1" type="button">1成<small>試單</small></button>
-        <button class="seg-btn" data-lv="3" type="button">3成<small>對了</small></button>
-        <button class="seg-btn" data-lv="5" type="button">5成<small>成形</small></button>
-        <button class="seg-btn" data-lv="8" type="button">8成<small>滿倉</small></button>
+      <div class="field-title">2. 目前已持有水位（依股號自動記憶）</div>
+      <div id="lvGrid" class="lv-grid">
+        <button class="lv-btn active" data-lv="0" type="button">0成<small>空手</small></button>
+        <button class="lv-btn" data-lv="1" type="button">1成<small>試單</small></button>
+        <button class="lv-btn" data-lv="3" type="button">3成<small>對了</small></button>
+        <button class="lv-btn" data-lv="5" type="button">5成<small>成形</small></button>
+        <button class="lv-btn" data-lv="8" type="button">8成<small>滿倉</small></button>
       </div>
 
       <div class="cost-row">
-        <label for="costInput">平均成本（選填，有持股可填）</label>
-        <input id="costInput" class="text-input plain" type="number" step="0.01" inputmode="decimal" placeholder="例如 185.0" />
+        <label for="costInput">平均成本（選填，有持股建議填寫防攤平）</label>
+        <input id="costInput" type="number" step="0.01" inputmode="decimal" placeholder="例如 161.4">
       </div>
 
-      <div class="action-footer">
-        <button id="btnAddWatch" class="btn-watch" type="button">★ 加入自選監控</button>
-        <span id="srcBadge" class="src-badge">資料源：尚未查詢</span>
+      <div class="ctrl-foot">
+        <button id="btnAddWatch" class="btn-star" type="button">★ 加入自選監控</button>
+        <span id="srcTag" class="src-tag">資料源：FinMind 盤後日線</span>
       </div>
     </section>
 
-    <!-- Card 3: Main Diagnosis & Order Risk Card -->
-    <section id="resultCard" class="card card-accent watch">
-      <div id="errorPanel" class="error-panel hidden">
-        <p id="errorMsg"></p>
-        <button id="btnErrorManual" class="pill-btn sky" type="button">✏️ 開啟手動輸入看盤數據</button>
+    <!-- Card 3: Diagnosis & Order/Risk Card -->
+    <section id="resultCard" class="card accent-watch">
+      <div id="errBox" class="err-box hidden">
+        <p id="errText"></p>
+        <button id="btnErrManual" class="btn-pill sky" type="button">✏️ 開啟手動輸入看盤數據</button>
       </div>
 
-      <div id="resultContent">
-        <div class="res-head">
-          <h2 id="resTitle" class="res-title">7788 松川精密</h2>
+      <div id="resBody">
+        <div id="coreBanner" class="core-banner hidden">
+          核心長抱／權值標的：長期定期定額抱牢通常優於頻繁波段進出，以下均線訊號僅供加碼參考。
+        </div>
+
+        <div class="res-top">
+          <h2 id="resName" class="res-name">8114 振樺電</h2>
           <div class="res-tags">
-            <span id="resDate" class="badge slate">2026-12-17</span>
-            <span id="resAlign" class="badge bear">空頭排列</span>
-            <span id="resFresh" class="badge warn">範例紀錄・非即時</span>
+            <span id="resDate" class="tag slate">2026-12-17</span>
+            <span id="resAlign" class="tag bear">空頭排列</span>
+            <span id="resFresh" class="tag slate">盤後日線（非即時）</span>
           </div>
         </div>
 
-        <div class="price-row">
-          <span id="resPrice" class="big-price up">192.00</span>
-          <span id="resChange" class="chg-pill up">▲ +7.00 (+3.78%)</span>
+        <div class="price-line">
+          <span id="resPrice" class="price-big up">158.50</span>
+          <span id="resChg" class="chg-box up">▲ +9.50 (+6.38%)</span>
         </div>
 
-        <div class="action-box">
-          <div class="action-top">
+        <div class="cmd-box">
+          <div class="cmd-meta">
             <span>現在要幹嗎（系統操作指令）</span>
-            <span class="pos-arrow">目前：<b id="resCurLv">0成</b> → 建議：<b id="resTarLv">1成</b></span>
+            <span class="lv-arrow">目前：<b id="curLvTxt">0成</b> → 建議：<b id="tarLvTxt">0成</b></span>
           </div>
-          <div id="resHeadline" class="action-headline buy">分析中...</div>
-          <p id="resReason" class="action-reason"></p>
+          <div id="cmdTitle" class="cmd-title watch">👀 已反彈站上 30T，但上方仍有 60T 壓力（維持 0 成，暫不追高）</div>
+          <p id="cmdDesc" class="cmd-desc">目前股價已站上 45T(156.50)、30T(148.50)，但距離上方最近壓力 60T（162.00）僅剩 2.3%，空手追高盈虧比不佳。</p>
         </div>
 
-        <!-- Upgraded 掛單＆風控小卡 -->
-        <div class="risk-panel">
-          <div class="risk-title">
-            <span>掛單＆風控小卡（依台股真實升降檔距）</span>
-          </div>
+        <div class="risk-card">
+          <div class="risk-hdr">掛單＆風控小卡（依台股真實升降檔距）</div>
           <div class="risk-row">
             <span class="risk-k">建議買進區間</span>
-            <span id="rkBuy" class="risk-v">—</span>
+            <span id="rkBuy" class="risk-v">不追高；等拉回測 30T（148.50～151.50）有守，或帶量站穩 60T（162.00）後再右側進場</span>
           </div>
           <div class="risk-row">
             <span class="risk-k">明早取消條件</span>
-            <span id="rkCancel" class="risk-v">—</span>
+            <span id="rkCancel" class="risk-v">未拉回支撐或未站穩 60T 前不進場</span>
           </div>
           <div class="risk-row">
-            <span class="risk-k">買進後停損價</span>
-            <span id="rkStop" class="risk-v">—</span>
+            <span id="rkStopLabel" class="risk-k">買進後停損價</span>
+            <span id="rkStop" class="risk-v">156.50 元（45T）</span>
           </div>
           <div class="risk-row">
             <span class="risk-k">下一階加碼價</span>
-            <span id="rkAdd" class="risk-v">—</span>
+            <span id="rkAdd" class="risk-v">帶量站穩 60T（162.00 元）轉強</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-k">上方壓力 ／ 下方支撐</span>
+            <span id="rkSR" class="risk-v">壓：60T(162.00) ｜ 撐：45T(156.50) → 30T(148.50)</span>
           </div>
           <div class="risk-row">
             <span class="risk-k">停利參考線</span>
-            <span id="rkTp" class="risk-v">—</span>
+            <span id="rkTp" class="risk-v">目前非多頭排列，先觀察上方壓力（60T(162.00)）與下方支撐（45T(156.50) → 30T(148.50)）；待未來轉多並達 8 成後，再看 30T 正乖離 +15%～+20% 分批停利</span>
           </div>
         </div>
 
-        <div id="notePnl" class="note-box hidden"></div>
-        <div id="noteCore" class="note-box amber hidden"></div>
-        <div id="noteFallback" class="note-box slate hidden"></div>
+        <div id="pnlNotice" class="notice info hidden"></div>
+        <div id="extraNotice" class="notice warn hidden"></div>
       </div>
     </section>
 
     <!-- Card 4: Technical Details -->
     <section id="techCard" class="card">
-      <div class="card-label">技術面明細</div>
+      <div class="sec-label">技術面明細</div>
       <div class="tech-grid">
-        <div class="tech-cell">
-          <span class="tech-k">日線 30T / 45T / 60T</span>
-          <span id="tcDayMA" class="tech-v">—</span>
-        </div>
-        <div class="tech-cell">
-          <span class="tech-k">30T 乖離率</span>
-          <span id="tcBias" class="tech-v">—</span>
-        </div>
-        <div class="tech-cell">
-          <span class="tech-k">週線 30T / 45T / 60T</span>
-          <span id="tcWeekMA" class="tech-v">—</span>
-        </div>
-        <div class="tech-cell">
-          <span class="tech-k">MACD（DIF / MACD9 / OSC）</span>
-          <span id="tcMacd" class="tech-v">—</span>
-        </div>
-        <div class="tech-cell">
-          <span class="tech-k">連續破線天數（30 / 45 / 60）</span>
-          <span id="tcBelow" class="tech-v">—</span>
-        </div>
-        <div class="tech-cell">
-          <span class="tech-k">量能 vs 5日/10日均量＆20日低</span>
-          <span id="tcVolLow" class="tech-v">—</span>
-        </div>
+        <div class="tech-item"><span class="tech-k">日線 30T（站上/乖離）</span><span id="tMa30" class="tech-v">148.43（站上 +6.8%）</span></div>
+        <div class="tech-item"><span class="tech-k">日線 45T（站上/乖離）</span><span id="tMa45" class="tech-v">156.69（站上 +1.2%）</span></div>
+        <div class="tech-item"><span class="tech-k">日線 60T（站上/乖離）</span><span id="tMa60" class="tech-v">162.07（跌破 -2.2%）</span></div>
+        <div class="tech-item"><span class="tech-k">週線 30T / 45T / 60T</span><span id="tWk" class="tech-v">185.73 / 185.33 / —</span></div>
+        <div class="tech-item"><span class="tech-k">MACD（DIF / 9 / OSC）</span><span id="tMacd" class="tech-v">-1.33 / -2.88 / +1.56（金叉）</span></div>
+        <div class="tech-item"><span class="tech-k">量能＆近 20 日低點</span><span id="tVol" class="tech-v">288張 (5/10日:230/241)｜20低:131.00</span></div>
+        <div class="tech-item" style="grid-column: 1 / -1;"><span class="tech-k">連續破線天數（30T / 45T / 60T）</span><span id="tBelow" class="tech-v">破 30T：1 日 ｜ 破 45T：2 日 ｜ 破 60T：3 日</span></div>
       </div>
     </section>
 
-    <!-- Card 5: Watchlist Radar -->
+    <!-- Card 5: Recent 5 Days -->
+    <section id="histCard" class="card">
+      <div class="sec-label">近 5 個交易日 K 線</div>
+      <table class="k-table">
+        <thead>
+          <tr><th>日期</th><th>開</th><th>高</th><th>低</th><th>收</th><th>張數</th></tr>
+        </thead>
+        <tbody id="histBody">
+          <tr>
+            <td>12-17</td>
+            <td>149.00</td>
+            <td>160.50</td>
+            <td>149.00</td>
+            <td class="up">158.50</td>
+            <td>288</td>
+          </tr>
+        
+          <tr>
+            <td>12-16</td>
+            <td>147.50</td>
+            <td>149.00</td>
+            <td>141.00</td>
+            <td class="up">149.00</td>
+            <td>233</td>
+          </tr>
+        
+          <tr>
+            <td>12-15</td>
+            <td>145.50</td>
+            <td>152.00</td>
+            <td>143.50</td>
+            <td class="up">147.00</td>
+            <td>205</td>
+          </tr>
+        
+          <tr>
+            <td>12-14</td>
+            <td>143.50</td>
+            <td>148.50</td>
+            <td>143.50</td>
+            <td class="up">145.50</td>
+            <td>197</td>
+          </tr>
+        
+          <tr>
+            <td>12-11</td>
+            <td>150.00</td>
+            <td>151.00</td>
+            <td>144.50</td>
+            <td class="down">144.50</td>
+            <td>227</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Card 6: Watchlist -->
     <section class="card">
-      <div class="watch-head">
-        <div>
-          <div class="sec-title" style="margin:0;">自選監控雷達</div>
-          <div style="font-size:11px;color:var(--muted);">點擊載入；掃描採 FinMind 盤後日線依序查詢</div>
-        </div>
-        <button id="btnScanAll" class="pill-btn" type="button">一鍵掃描</button>
+      <div class="sec-head" style="margin-bottom:2px;">
+        <span class="sec-label">自選股監控清單</span>
+        <span style="font-size:11px;color:var(--muted);">點選直接載入診斷</span>
       </div>
-      <div id="watchList"></div>
+      <div id="watchBox">
+          <div class="watch-item">
+            <div class="watch-click" onclick="window._pickWatch('8114')">
+              <div class="watch-title">8114 振樺電</div>
+              <div class="watch-sub">記憶水位：0成</div>
+            </div>
+            <button class="btn-del" type="button" onclick="window._delWatch('8114')">移除</button>
+          </div>
+          <div class="watch-item">
+            <div class="watch-click" onclick="window._pickWatch('7788')">
+              <div class="watch-title">7788 松川精密</div>
+              <div class="watch-sub">記憶水位：0成</div>
+            </div>
+            <button class="btn-del" type="button" onclick="window._delWatch('7788')">移除</button>
+          </div>
+          <div class="watch-item">
+            <div class="watch-click" onclick="window._pickWatch('3030')">
+              <div class="watch-title">3030 德律</div>
+              <div class="watch-sub">記憶水位：0成</div>
+            </div>
+            <button class="btn-del" type="button" onclick="window._delWatch('3030')">移除</button>
+          </div>
+          <div class="watch-item">
+            <div class="watch-click" onclick="window._pickWatch('4573')">
+              <div class="watch-title">4573 高明鐵</div>
+              <div class="watch-sub">記憶水位：0成</div>
+            </div>
+            <button class="btn-del" type="button" onclick="window._delWatch('4573')">移除</button>
+          </div></div>
     </section>
 
     <footer class="footer">
-      FinMind 日線端點於台股盤後更新，非盤中即時跳動；實際下單委託與停損請一律以券商 App 報價為準。
+      FinMind 盤後日線於台股收盤後更新（非盤中即時報價）；實際委託與停損請一律以券商 App 報價為準。
     </footer>
   </div>
 
   <!-- Manual Input Modal -->
-  <div id="manualModal" class="modal-mask">
+  <div id="manualModal" class="modal-bg">
     <div class="modal">
-      <div class="modal-head">
+      <div class="modal-top">
         <h3>✏️ 手動輸入看盤數據</h3>
-        <button id="btnCloseManual" class="pill-btn" type="button">關閉 ✕</button>
+        <button id="btnCloseManual" class="btn-pill" type="button">關閉 ✕</button>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>股號</label><input id="mCode" class="text-input plain" type="text" /></div>
-        <div class="field"><label>名稱(選填)</label><input id="mName" class="text-input plain" type="text" /></div>
-        <div class="field"><label>日期</label><input id="mDate" class="text-input plain" type="text" placeholder="2026-12-18" /></div>
+      <div class="m-grid-2">
+        <div class="m-field"><label>台股代號</label><input id="mCode" type="text" placeholder="8114"></div>
+        <div class="m-field"><label>現價 / 收盤價 *</label><input id="mClose" type="number" step="0.01" inputmode="decimal"></div>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>現價/收盤</label><input id="mClose" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>昨收</label><input id="mPrevClose" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>今日開盤</label><input id="mOpen" class="text-input plain" type="number" step="0.01" /></div>
+      <div class="m-grid-3">
+        <div class="m-field"><label>今日開盤</label><input id="mOpen" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="m-field"><label>今日最高</label><input id="mHigh" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="m-field"><label>今日最低</label><input id="mLow" type="number" step="0.01" inputmode="decimal"></div>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>今日最高</label><input id="mHigh" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>今日最低</label><input id="mLow" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>昨日最低(前低)</label><input id="mPrevLow" class="text-input plain" type="number" step="0.01" /></div>
+      <div class="m-grid-2">
+        <div class="m-field"><label>前日最低點</label><input id="mPrevLow" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="m-field"><label>近 20 日低點</label><input id="mLow20" type="number" step="0.01" inputmode="decimal"></div>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>日線 30T</label><input id="mMa30" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>日線 45T</label><input id="mMa45" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>日線 60T</label><input id="mMa60" class="text-input plain" type="number" step="0.01" /></div>
+      <div class="m-grid-3">
+        <div class="m-field"><label>日線 30T *</label><input id="mMa30" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="m-field"><label>日線 45T *</label><input id="mMa45" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="m-field"><label>日線 60T *</label><input id="mMa60" type="number" step="0.01" inputmode="decimal"></div>
       </div>
 
-      <div class="form-grid">
-        <div class="field"><label>近20日低點(選填)</label><input id="mLow20" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>成交量(張, 選填)</label><input id="mVol" class="text-input plain" type="number" step="1" /></div>
+      <div class="m-grid-2">
+        <div class="m-field">
+          <label>30T 均線趨勢</label>
+          <select id="mMa30Trend">
+            <option value="up">走平 / 上彎</option>
+            <option value="down">下彎</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label>MACD 狀態</label>
+          <select id="mMacdState">
+            <option value="bull">多頭金叉（DIF ≥ MACD9）</option>
+            <option value="shrink">空頭綠柱縮腳</option>
+            <option value="bear">空頭發散（死叉）</option>
+          </select>
+        </div>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>MACD DIF(選填)</label><input id="mDif" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>MACD9(選填)</label><input id="mMacd9" class="text-input plain" type="number" step="0.01" /></div>
-        <div class="field"><label>OSC(選填)</label><input id="mOsc" class="text-input plain" type="number" step="0.01" /></div>
+      <div class="m-grid-2">
+        <div class="m-field">
+          <label>昨收長下影線？</label>
+          <select id="mPrevShadow">
+            <option value="0">否</option>
+            <option value="1">是（下影線 ≥ 40%）</option>
+          </select>
+        </div>
+        <div class="m-field">
+          <label>昨收價（選填算漲跌）</label>
+          <input id="mPrevClose" type="number" step="0.01" inputmode="decimal">
+        </div>
       </div>
 
-      <div class="form-grid-3">
-        <div class="field"><label>連破30T天數(0-3)</label><input id="mB30" class="text-input plain" type="number" min="0" max="3" value="0" /></div>
-        <div class="field"><label>連破45T天數(0-3)</label><input id="mB45" class="text-input plain" type="number" min="0" max="3" value="0" /></div>
-        <div class="field"><label>連破60T天數(0-3)</label><input id="mB60" class="text-input plain" type="number" min="0" max="3" value="0" /></div>
-      </div>
-
-      <div class="check-row">
-        <label><input id="mPrevShadow" type="checkbox" /> 昨日收長下影線</label>
-        <label><input id="mOscShrink" type="checkbox" /> MACD 綠柱縮腳</label>
-      </div>
-
-      <button id="btnApplyManual" class="btn-full" type="button">套用並立即診斷</button>
+      <button id="btnApplyManual" class="btn-submit" type="button">套用數據並立即診斷</button>
     </div>
   </div>
 
   <script>
-    const HOLDINGS = [
-      { code: '0050', name: '台灣50', full: '元大台灣50' },
-      { code: '00981A', name: '統一增長', full: '主動統一台股增長' },
-      { code: '2330', name: '台積電', full: '台積電' },
-      { code: '3030', name: '德律', full: '德律' },
-      { code: '4573', name: '高明鐵', full: '高明鐵' },
-      { code: '7788', name: '松川精密', full: '松川精密' },
-      { code: '8114', name: '振樺電', full: '振樺電' }
+    // ================= 1. 常數與狀態管理 =================
+    const PRESET_STOCKS = [
+      { code: '0050', short: '台灣50', full: '元大台灣50' },
+      { code: '00981A', short: '統一增長', full: '主動統一台股增長' },
+      { code: '2330', short: '台積電', full: '台積電' },
+      { code: '3030', short: '德律', full: '德律' },
+      { code: '4573', short: '高明鐵', full: '高明鐵' },
+      { code: '7788', short: '松川精密', full: '松川精密' },
+      { code: '8114', short: '振樺電', full: '振樺電' }
     ];
+    const CORE_CODES = new Set(['0050', '00981A', '2330']);
+    const NAME_CACHE = PRESET_STOCKS.reduce((m, s) => { m[s.code] = s.full; return m; }, {});
 
-    const NAME_MAP = HOLDINGS.reduce((acc, h) => { acc[h.code] = h.full; return acc; }, {});
-    const CORE_SET = new Set(['0050', '00981A', '2330']);
-
-    // ONLY built-in fallback snapshot: verified 7788 conversation data (NOT live)
-    const SNAPSHOT_7788 = {
-      code: '7788',
-      name: '松川精密',
-      date: '2026-12-17',
-      open: 190.50,
-      high: 193.50,
-      low: 187.00,
-      close: 192.00,
-      prevClose: 185.00,
-      prevLow: 166.00,
-      low20: 166.00,
-      ma30: 201.42,
-      ma45: 224.11,
-      ma60: 244.28,
-      prevMa30: 202.10,
-      wma30: null, wma45: null, wma60: null,
-      dif: null, macd9: null, osc: -1.84,
-      volLots: null, vol5Lots: null, vol10Lots: null,
-      below30: 3, below45: 3, below60: 3,
-      prevLongShadow: true,
-      oscNegativeShrink: true,
-      sourceLabel: '資料源：對話紀錄範例（非即時）',
-      freshLabel: '範例紀錄・非即時',
-      freshClass: 'warn',
-      isFallback: true
+    const LS_KEYS = {
+      LAST_CODE: 'tw304560_last_code_v3',
+      POS_MAP: 'tw304560_pos_map_v3',
+      WATCH: 'tw304560_watch_v3'
     };
 
-    const State = {
-      code: '7788',
+    const App = {
+      code: '8114',
       level: 0,
-      regime: 'bear', // bull | chop | bear
       avgCost: 0,
-      currentSnap: null,
+      regime: 'bear', // bull(8) | chop(5) | bear(3)
+      ctx: null,
+      posMap: {},
       watchlist: []
     };
 
-    const el = id => document.getElementById(id);
+    const $ = id => document.getElementById(id);
 
-    function showToast(msg) {
-      const t = el('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function normalizeCode(raw) {
@@ -948,7 +1745,11 @@
         .replace(/\.(TW|TWO)$/, '');
     }
 
-    // Real Taiwan tick sizes
+    function isTaiwanEtf(code) {
+      return /^00/.test(code);
+    }
+
+    // 台股真實升降單位
     function getTickSize(price, isEtf) {
       if (isEtf) return price < 50 ? 0.01 : 0.05;
       if (price < 10) return 0.01;
@@ -959,20 +1760,64 @@
       return 5;
     }
 
-    function roundTick(price, isEtf) {
+    function roundToTick(price, isEtf) {
       if (price === null || price === undefined || !isFinite(price) || price <= 0) return null;
       const tick = getTickSize(price, isEtf);
       const dec = tick < 0.1 ? 2 : (tick < 1 ? 1 : 0);
       return Number((Math.round(price / tick) * tick).toFixed(dec));
     }
 
-    const fmt = v => (v === null || v === undefined || !isFinite(v)) ? '—' : Number(v).toFixed(2).replace(/\.00$/, '.00');
+    function stepDownTick(price, isEtf) {
+      const tick = getTickSize(price - 0.0001, isEtf);
+      return roundToTick(price - tick, isEtf);
+    }
 
-    function calcSMA(arr, idx, period) {
-      if (idx + 1 < period) return null;
-      let s = 0;
-      for (let i = idx - period + 1; i <= idx; i++) s += arr[i];
-      return s / period;
+    function stepUpTick(price, isEtf) {
+      const tick = getTickSize(price, isEtf);
+      return roundToTick(price + tick, isEtf);
+    }
+
+    function fmt(v) {
+      if (v === null || v === undefined || !isFinite(v)) return '—';
+      return Number(v).toFixed(2);
+    }
+
+    function loadStorage() {
+      try { App.posMap = JSON.parse(localStorage.getItem(LS_KEYS.POS_MAP) || '{}') || {}; } catch (_) { App.posMap = {}; }
+      try {
+        const w = JSON.parse(localStorage.getItem(LS_KEYS.WATCH) || 'null');
+        App.watchlist = Array.isArray(w) ? w : ['8114', '7788', '3030', '4573'];
+      } catch (_) { App.watchlist = ['8114', '7788', '3030', '4573']; }
+      try {
+        const last = localStorage.getItem(LS_KEYS.LAST_CODE);
+        if (last) App.code = normalizeCode(last);
+      } catch (_) {}
+    }
+
+    function saveTickerPrefs(code, level, avgCost) {
+      App.posMap[code] = { level: Number(level) || 0, avgCost: Number(avgCost) || 0 };
+      try {
+        localStorage.setItem(LS_KEYS.POS_MAP, JSON.stringify(App.posMap));
+        localStorage.setItem(LS_KEYS.LAST_CODE, code);
+      } catch (_) {}
+    }
+
+    function applyTickerPrefs(code) {
+      const pref = App.posMap[code] || { level: 0, avgCost: 0 };
+      App.level = [0, 1, 3, 5, 8].includes(Number(pref.level)) ? Number(pref.level) : 0;
+      App.avgCost = Number(pref.avgCost) > 0 ? Number(pref.avgCost) : 0;
+      $('costInput').value = App.avgCost > 0 ? App.avgCost : '';
+      document.querySelectorAll('.lv-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lv) === App.level);
+      });
+    }
+
+    // ================= 2. 技術指標與 FinMind API =================
+    function calcSMA(arr, idx, n) {
+      if (idx + 1 < n) return null;
+      let sum = 0;
+      for (let i = idx - n + 1; i <= idx; i++) sum += arr[i];
+      return sum / n;
     }
 
     function calcEMA(arr, span) {
@@ -982,55 +1827,81 @@
       return out;
     }
 
-    function getStartDate(daysBack = 420) {
+    function dateOffsetStr(daysBack) {
       const d = new Date();
       d.setDate(d.getDate() - daysBack);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    async function fetchFinMindBars(dataId) {
-      const url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${encodeURIComponent(dataId)}&start_date=${getStartDate(420)}`;
+    async function fetchFinMindPrice(dataId, daysBack) {
+      const url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${encodeURIComponent(dataId)}&start_date=${dateOffsetStr(daysBack)}`;
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const timer = setTimeout(() => ctrl.abort(), 9000);
       try {
         const res = await fetch(url, { signal: ctrl.signal });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (json.status !== 200 || !Array.isArray(json.data) || json.data.length < 2) {
-          throw new Error('查無足夠資料');
+          throw new Error('查無足夠歷史日線資料');
         }
-        return json.data.filter(r => Number(r.close) > 0).map(r => ({
-          date: r.date,
-          open: Number(r.open),
-          high: Number(r.max),
-          low: Number(r.min),
-          close: Number(r.close),
-          volume: Number(r.Trading_Volume || 0)
-        }));
+        return json.data
+          .filter(r => Number(r.close) > 0)
+          .map(r => ({
+            date: r.date,
+            open: Number(r.open) || Number(r.close),
+            high: Number(r.max) || Number(r.close),
+            low: Number(r.min) || Number(r.close),
+            close: Number(r.close),
+            volume: Number(r.Trading_Volume) || 0
+          }));
       } finally {
         clearTimeout(timer);
       }
     }
 
-    function buildSnapshotFromBars(code, bars) {
+    async function tryFetchStockName(code) {
+      if (NAME_CACHE[code]) return NAME_CACHE[code];
+      try {
+        const url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo&data_id=${encodeURIComponent(code)}`;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return code;
+        const json = await res.json();
+        if (json.status === 200 && Array.isArray(json.data) && json.data.length > 0 && json.data[0].stock_name) {
+          NAME_CACHE[code] = json.data[0].stock_name;
+          return NAME_CACHE[code];
+        }
+      } catch (_) {}
+      return code;
+    }
+
+    function buildContextFromBars(code, name, bars) {
       const closes = bars.map(b => b.close);
       const vols = bars.map(b => b.volume);
       const i = bars.length - 1;
       const r = bars[i], p = bars[i - 1];
 
+      const ma30 = calcSMA(closes, i, 30);
+      const ma45 = calcSMA(closes, i, 45);
+      const ma60 = calcSMA(closes, i, 60);
+      const prevMa30 = calcSMA(closes, i - 1, 30);
+      const prevMa45 = calcSMA(closes, i - 1, 45);
+
       const ema12 = calcEMA(closes, 12);
       const ema26 = calcEMA(closes, 26);
-      const difArr = closes.map((_, idx) => ema12[idx] - ema26[idx]);
+      const difArr = closes.map((_, k) => ema12[k] - ema26[k]);
       const macd9Arr = calcEMA(difArr, 9);
-      const oscArr = difArr.map((v, idx) => v - macd9Arr[idx]);
+      const oscArr = difArr.map((d, k) => d - macd9Arr[k]);
 
-      // Weekly closes grouped by ISO week Monday
+      // 合成週線（依該週一分組取最後收盤）
       const wkMap = {};
       bars.forEach(b => {
-        const d = new Date(b.date + 'T00:00:00');
-        const diff = d.getDay() === 0 ? -6 : 1 - d.getDay();
-        d.setDate(d.getDate() + diff);
-        wkMap[d.toISOString().slice(0, 10)] = b.close;
+        const dt = new Date(b.date + 'T00:00:00');
+        const diff = dt.getDay() === 0 ? -6 : 1 - dt.getDay();
+        dt.setDate(dt.getDate() + diff);
+        wkMap[dt.toISOString().slice(0, 10)] = b.close;
       });
       const wkCloses = Object.keys(wkMap).sort().map(k => wkMap[k]);
       const wi = wkCloses.length - 1;
@@ -1049,549 +1920,727 @@
       const pRange = p.high - p.low;
       const pLower = Math.min(p.open, p.close) - p.low;
       const prevLongShadow = pRange > 0 && (pLower / pRange) >= 0.4;
-      const osc = oscArr[i], prevOsc = oscArr[i - 1];
-      const oscNegativeShrink = osc < 0 && osc > prevOsc;
 
+      const tRange = r.high - r.low;
+      const tLower = Math.min(r.open, r.close) - r.low;
+      const todayLongShadow = tRange > 0 && (tLower / tRange) >= 0.4;
+
+      const dif = difArr[i], macd9 = macd9Arr[i], osc = oscArr[i], prevOsc = oscArr[i - 1];
       const vol5 = calcSMA(vols, i, 5);
       const vol10 = calcSMA(vols, i, 10);
 
       return {
-        code,
-        name: NAME_MAP[code] || code,
+        code, name,
         date: r.date,
+        sourceLabel: '資料源：FinMind 盤後日線',
+        freshLabel: '盤後日線（非即時）',
         open: r.open, high: r.high, low: r.low, close: r.close,
         prevClose: p.close, prevLow: p.low, low20,
-        ma30: calcSMA(closes, i, 30),
-        ma45: calcSMA(closes, i, 45),
-        ma60: calcSMA(closes, i, 60),
-        prevMa30: calcSMA(closes, i - 1, 30),
+        ma30, ma45, ma60,
+        ma30FlatOrUp: ma30 !== null && prevMa30 !== null ? ma30 >= prevMa30 * 0.999 : true,
+        ma45Up: ma45 !== null && prevMa45 !== null ? ma45 > prevMa45 : false,
         wma30: calcSMA(wkCloses, wi, 30),
         wma45: calcSMA(wkCloses, wi, 45),
         wma60: calcSMA(wkCloses, wi, 60),
-        dif: difArr[i], macd9: macd9Arr[i], osc,
+        dif, macd9, osc,
+        macdBull: dif >= macd9,
+        oscShrink: osc < 0 && osc > prevOsc,
+        prevLongShadow,
+        todayLongShadow,
         volLots: Math.round(r.volume / 1000),
         vol5Lots: vol5 ? Math.round(vol5 / 1000) : null,
         vol10Lots: vol10 ? Math.round(vol10 / 1000) : null,
+        volAbove10: vol10 ? r.volume > vol10 : true,
         below30, below45, below60,
-        prevLongShadow, oscNegativeShrink,
-        sourceLabel: '資料源：FinMind 盤後日線',
-        freshLabel: '盤後日線（非即時）',
-        freshClass: 'slate',
-        isFallback: false
+        recent5: bars.slice(-5).reverse()
       };
     }
 
-    function evaluateSnap(s, level, regime, avgCost) {
-      const isEtf = /^00/.test(s.code);
-      const maxCap = regime === 'bull' ? 8 : regime === 'chop' ? 5 : 3;
-      const maReady = s.ma30 !== null && s.ma45 !== null && s.ma60 !== null;
-      const maBull = maReady && s.ma30 > s.ma45 && s.ma45 > s.ma60;
-      const maBear = maReady && s.ma30 < s.ma45 && s.ma45 < s.ma60;
+    // ================= 3. 核心純函數：evaluateStrategy(ctx) =================
+    // 嚴格保證：
+    // A. 停損/防守價必嚴格小於現價（BUY 時必小於買進下緣）
+    // B. 下一階加碼價只列 resistancesAbove 中尚未突破的均線
+    // C. 停利順序絕不排反
+    // D. 0成絕不出現「攤平」字眼，且 0成/1成對 ZONE_BETWEEN 認知一致
+    function evaluateStrategy(ctx) {
+      const { code, close, open, low, prevLow, low20, ma30, ma45, ma60, level, avgCost, regime } = ctx;
+      const isEtf = isTaiwanEtf(code);
+      const maxCap = regime === 'bull' ? 8 : (regime === 'chop' ? 5 : 3);
+      const maReady = ma30 !== null && ma45 !== null && ma60 !== null;
+
+      // 動態分類三條均線為下方支撐（嚴格 < close，由高到低）與上方壓力（>= close，由低到高）
+      const maList = maReady ? [
+        { key: '30T', val: ma30, tick: roundToTick(ma30, isEtf) },
+        { key: '45T', val: ma45, tick: roundToTick(ma45, isEtf) },
+        { key: '60T', val: ma60, tick: roundToTick(ma60, isEtf) }
+      ] : [];
+
+      const supportsBelow = maList.filter(m => m.val < close).sort((a, b) => b.val - a.val);
+      const resistancesAbove = maList.filter(m => m.val >= close).sort((a, b) => a.val - b.val);
+
+      const maBull = maReady && ma30 > ma45 && ma45 > ma60;
+      const maBear = maReady && ma30 < ma45 && ma45 < ma60;
       const alignText = !maReady ? '資料未滿60日' : (maBull ? '多頭排列' : (maBear ? '空頭排列' : '糾結整理'));
       const alignClass = !maReady ? 'slate' : (maBull ? 'bull' : (maBear ? 'bear' : 'warn'));
 
-      const bias30 = s.ma30 ? ((s.close - s.ma30) / s.ma30) * 100 : null;
-      const bullHold = s.close > s.open && s.low >= s.prevLow;
-      const prevLowRef = roundTick(s.prevLow || s.low20 || s.low, isEtf);
-      const low20Ref = roundTick(s.low20 || s.prevLow || s.low, isEtf);
-      const ma30R = roundTick(s.ma30, isEtf);
-      const ma45R = roundTick(s.ma45, isEtf);
-      const ma60R = roundTick(s.ma60, isEtf);
-      const buyLow = roundTick(Math.max(s.prevLow || s.low, s.low), isEtf);
-      const buyHigh = roundTick(s.close * 1.02, isEtf);
-      const chaseLimit = roundTick(s.close * 1.04, isEtf);
-      const tp15 = s.ma30 ? roundTick(s.ma30 * 1.15, isEtf) : null;
-      const tp20 = s.ma30 ? roundTick(s.ma30 * 1.20, isEtf) : null;
+      const bias30 = ma30 ? ((close - ma30) / ma30) * 100 : null;
+      const zone = !maReady ? 'ZONE_NONE'
+        : (close < ma30 ? 'ZONE_BELOW_30' : (resistancesAbove.length > 0 ? 'ZONE_BETWEEN' : 'ZONE_ABOVE_ALL'));
 
-      let tone = 'hold', targetLv = level, headline = '', reason = '';
-      let buyRange = '暫無買點 / 嚴禁向下攤平';
+      // 鐵律 A 輔助函數：挑出「嚴格小於 upperBound」的最佳有效防守價
+      function pickValidStop(upperBound, candidates) {
+        for (const c of candidates) {
+          if (c && c.val !== null && isFinite(c.val)) {
+            const t = roundToTick(c.val, isEtf);
+            if (t !== null && t < upperBound) return { price: t, label: c.label };
+          }
+        }
+        // 萬一今日創低導致所有參考點都 >= upperBound，退守 5% 並往下一檔
+        let fallback = roundToTick(upperBound * 0.95, isEtf);
+        if (fallback >= upperBound) fallback = stepDownTick(upperBound, isEtf);
+        return { price: fallback, label: '短線 5% 防守' };
+      }
+
+      // 建構 BUY 掛單區間，並自我驗證 stopPrice < buyLow <= close <= buyHigh < chaseLimit
+      function buildBuyPlan(stopCand) {
+        let buyLow = roundToTick(Math.max(close * 0.985, low || close), isEtf);
+        if (buyLow > close) buyLow = roundToTick(close, isEtf);
+        let buyHigh = roundToTick(close * 1.02, isEtf);
+        if (buyHigh < close) buyHigh = stepUpTick(close, isEtf);
+        let chaseLimit = roundToTick(close * 1.04, isEtf);
+        if (chaseLimit <= buyHigh) chaseLimit = stepUpTick(buyHigh, isEtf);
+
+        let stopObj = pickValidStop(buyLow, stopCand);
+        if (stopObj.price >= buyLow) {
+          buyLow = roundToTick(Math.min(close * 0.99, (close + stopObj.price) / 2), isEtf);
+          if (buyLow <= stopObj.price) {
+            stopObj = pickValidStop(buyLow, stopCand);
+          }
+        }
+        return { buyLow, buyHigh, chaseLimit, stopObj };
+      }
+
+      // 鐵律 B：只列尚未突破的上方壓力
+      const resStr = resistancesAbove.length
+        ? resistancesAbove.map(m => `${m.key}(${fmt(m.tick)})`).join('、')
+        : '無（已站上全部三線）';
+      const supStr = supportsBelow.length
+        ? supportsBelow.map(m => `${m.key}(${fmt(m.tick)})`).join(' → ')
+        : `近20日低點(${fmt(roundToTick(low20, isEtf))})`;
+
+      // 鐵律 C：停利參考線（絕不排反）
+      const tp15 = ma30 ? roundToTick(ma30 * 1.15, isEtf) : null;
+      const tp20 = ma30 ? roundToTick(ma30 * 1.20, isEtf) : null;
+      let tpText = '';
+      if (maBull && zone === 'ZONE_ABOVE_ALL') {
+        tpText = `達 8 成後看 30T 正乖離 +15%～+20%（${fmt(tp15)}～${fmt(tp20)}）先鎖 3 成；破線依序退守 30T(${fmt(roundToTick(ma30, isEtf))}) → 45T(${fmt(roundToTick(ma45, isEtf))}) → 60T(${fmt(roundToTick(ma60, isEtf))})`;
+      } else if (maReady) {
+        tpText = `目前非多頭排列，先觀察上方壓力（${resStr}）與下方支撐（${supStr}）；待未來轉多並達 8 成後，再看 30T 正乖離 +15%～+20% 分批停利`;
+      } else {
+        tpText = '交易日未滿 60 日，暫以關鍵前低防守';
+      }
+
+      // 預設輸出
+      let signal = 'hold'; // buy | sell | watch | hold
+      let targetLv = level;
+      let title = '';
+      let desc = '';
+      let buyRange = level === 0 ? '目前空手，暫無符合條件的買點' : '暫不加碼';
       let cancelCond = '未觸發買進訊號';
-      let stopText = `關鍵低點 ${fmt(low20Ref)} 元`;
-      let addText = ma30R ? `站回日線 30T（${fmt(ma30R)} 元）且走平` : '累積滿 60 日均線後判斷';
-      let tpText = (tp15 && tp20)
-        ? `達 8 成後看 30T 正乖離 +15%～+20%（${fmt(tp15)}～${fmt(tp20)}）減 3 成；續守 ${fmt(ma30R)} → ${fmt(ma45R)} → ${fmt(ma60R)}`
-        : '資料不足，先守關鍵前低';
+      let stopObj = pickValidStop(close, [
+        ...(supportsBelow.length ? [{ val: supportsBelow[0].val, label: supportsBelow[0].key }] : []),
+        { val: low20, label: '近20日低點' },
+        { val: prevLow, label: '前日低點' }
+      ]);
+      let stopText = `${fmt(stopObj.price)} 元（${stopObj.label}）`;
+      let nextAdd = resistancesAbove.length
+        ? `帶量站穩 ${resistancesAbove[0].key}（${fmt(resistancesAbove[0].tick)} 元）`
+        : '已站上全部三線，觀察量能與回測 30T 支撐';
+      const extraNotes = [];
+
+      const ma30Tick = roundToTick(ma30, isEtf);
+      const ma45Tick = roundToTick(ma45, isEtf);
+      const ma60Tick = roundToTick(ma60, isEtf);
+      const bullHold = close > open && low >= prevLow;
+      const isUnderwater = avgCost > 0 && close < avgCost;
 
       if (!maReady) {
-        tone = 'watch';
-        headline = '資料未滿 60 個交易日，暫不套用 30/45/60 規則';
-        reason = '請改用「手動輸入看盤數據」補齊 30T/45T/60T 均線，或等交易日累積足夠再判斷。';
-      } else if (level === 0) {
-        if (s.prevLongShadow && bullHold && s.oscNegativeShrink && s.close < s.ma30) {
-          targetLv = 1;
-          tone = 'buy';
-          const riskPct = prevLowRef ? (((prevLowRef - s.close) / s.close) * 100).toFixed(1) : null;
-          headline = '🎯 刀子落地止跌訊號出現！可進場「試單 1 成」';
-          reason = `前日長下影線＋收紅不破前低（${fmt(prevLowRef)}），且 MACD 綠柱縮腳。先試單 1 成，絕不提前重壓。`;
-          buyRange = `${fmt(buyLow)} ～ ${fmt(buyHigh)} 元（限價單）`;
-          cancelCond = `明早開盤跌破 ${fmt(roundTick(s.low, isEtf))} 元，或跳空逾 ${fmt(chaseLimit)} 元（約+4%不追高）`;
-          stopText = `${fmt(prevLowRef)} 元（死守前低${riskPct ? `，距現價約 ${riskPct}%` : ''}）`;
-          addText = `帶量站穩日線 30T（${fmt(ma30R)} 元）且 30T 走平加碼至 3 成`;
-        } else {
-          targetLv = 0;
-          tone = 'hold';
-          headline = '🛑 維持 0 成觀望，暫不伸手接刀';
-          reason = `股價（${fmt(s.close)}）尚未同時符合「長下影線＋收紅不破低＋MACD 縮腳」或站穩 30T（${fmt(ma30R)}）。`;
-          addText = `守穩前低 ${fmt(prevLowRef)} 出現止跌紅 K 縮腳，或帶量站回 30T（${fmt(ma30R)} 元）`;
-        }
-      } else if (level === 1) {
-        if (s.close < low20Ref) {
-          targetLv = 0; tone = 'sell';
-          headline = `🚨 跌破 20 日低點（${fmt(low20Ref)}）！停損 1 成 → 0 成`;
-          reason = '試單部位跌破防守線，無條件停損出場，嚴禁向下攤平。';
-          stopText = `已跌破 ${fmt(low20Ref)} 元`;
-        } else if (s.close > s.ma30 && (s.prevMa30 === null || s.ma30 >= s.prevMa30 * 0.999) && (avgCost === 0 || s.close >= avgCost)) {
-          if (maxCap >= 3) {
-            targetLv = 3; tone = 'buy';
-            headline = '📈 站穩 30T 黃線！加碼 2 成 → 總水位 3 成';
-            reason = `確認脫離空頭反壓，防守點上移至 60T 季線（${fmt(ma60R)} 元）。`;
-            buyRange = `${fmt(ma30R)} ～ ${fmt(buyHigh)} 元（限價單）`;
-            cancelCond = `開低跌破 ${fmt(ma30R)} 元或跳空逾 ${fmt(chaseLimit)} 元取消`;
-            stopText = `${fmt(ma60R)} 元（60T 季線防守）`;
-            addText = `帶量突破 45T（${fmt(ma45R)}）與 60T（${fmt(ma60R)}）再加至 5 成`;
+        signal = 'watch';
+        title = '交易日未滿 60 天，暫不套用 30/45/60 規則';
+        desc = '歷史 K 線不足 60 日，建議改用「手動輸入」填入看盤軟體的 30T/45T/60T 均線。';
+      }
+      // ==================== 0成 空手 ====================
+      else if (level === 0) {
+        if (zone === 'ZONE_BELOW_30') {
+          if (ctx.prevLongShadow && bullHold && ctx.oscShrink) {
+            const plan = buildBuyPlan([{ val: prevLow, label: '前日低點' }, { val: low20, label: '近20日低點' }]);
+            const riskPct = (((plan.stopObj.price - close) / close) * 100).toFixed(1);
+            signal = 'buy'; targetLv = 1;
+            title = '🎯 確認止跌！可進場「試單 1 成」';
+            desc = `昨收長下影線＋今收紅不破昨低（${fmt(roundToTick(prevLow, isEtf))}），且 MACD 綠柱縮腳。先試單 1 成，破前低無條件出場。`;
+            buyRange = `${fmt(plan.buyLow)} ～ ${fmt(plan.buyHigh)} 元（限價單）`;
+            cancelCond = `明早開盤破 ${fmt(roundToTick(low, isEtf))} 元（轉弱），或跳空逾 ${fmt(plan.chaseLimit)} 元（+4%不追高）`;
+            stopText = `${fmt(plan.stopObj.price)} 元（死守${plan.stopObj.label}，距現價約 ${riskPct}%）`;
+            nextAdd = `買進後帶量站穩 30T（${fmt(ma30Tick)} 元）且走平再加碼至 3 成`;
+          } else if (ctx.todayLongShadow) {
+            const mid = roundToTick((open + close) / 2, isEtf);
+            const tLow = roundToTick(low, isEtf);
+            signal = 'watch'; targetLv = 0;
+            title = '👀 剛打出長下影線，列入明日試單 1 成觀察';
+            desc = `今日留長下影線但尚未確認止跌。明日守穩今日低點 ${fmt(tLow)} 且收紅站上實體一半（約 ${fmt(mid)}）以上，尾盤再試單 1 成；破 ${fmt(tLow)} 直接放棄。`;
+            buyRange = `明日確認守穩 ${fmt(tLow)} 且收紅站上 ${fmt(mid)} 再尾盤試單`;
+            cancelCond = `明日貫破今日低點 ${fmt(tLow)} 元直接放棄`;
+            stopText = `若確認進場，停損死守 ${fmt(tLow)} 元`;
+            nextAdd = `站穩 30T（${fmt(ma30Tick)} 元）後再考慮右側加碼`;
           } else {
-            targetLv = 1; tone = 'watch';
-            headline = `技術達標，但大盤上限 ${maxCap} 成（先續抱 1 成）`;
-            reason = '大盤仍處空頭修正期，嚴控總水位上限。';
-            stopText = `${fmt(low20Ref)} 元（近 20 日低點防守）`;
+            signal = 'hold'; targetLv = 0;
+            title = '🛑 維持 0 成觀望，暫不伸手接刀';
+            desc = `股價（${fmt(close)}）仍在 30T（${fmt(ma30Tick)}）之下，且尚未出現「長下影線＋收紅不破低＋MACD 縮腳」止跌結構。`;
+            buyRange = '目前空手，暫無符合條件的買點';
+            cancelCond = '尚未觸發試單條件';
+            nextAdd = `等止跌紅 K 縮腳試單，或帶量站回 30T（${fmt(ma30Tick)} 元）`;
+          }
+        } else if (zone === 'ZONE_BETWEEN') {
+          const nearestRes = resistancesAbove[0];
+          const distResPct = (((nearestRes.val - close) / close) * 100).toFixed(1);
+          const stoodList = supportsBelow.map(m => `${m.key}(${fmt(m.tick)})`).join('、');
+          const pullLow = ma30Tick;
+          const pullHigh = roundToTick(ma30 * 1.02, isEtf);
+          signal = 'watch'; targetLv = 0;
+          title = `👀 已反彈站上 30T，但上方仍有 ${nearestRes.key} 壓力（維持 0 成，暫不追高）`;
+          desc = `目前股價已站上 ${stoodList}，但距離上方最近壓力 ${nearestRes.key}（${fmt(nearestRes.tick)}）僅剩 ${distResPct}%，空手追高盈虧比不佳。`;
+          buyRange = `不追高；等拉回測 30T（${fmt(pullLow)}～${fmt(pullHigh)}）有守，或帶量站穩 ${nearestRes.key}（${fmt(nearestRes.tick)}）後再右側進場`;
+          cancelCond = `未拉回支撐或未站穩 ${nearestRes.key} 前不進場`;
+          nextAdd = `帶量站穩 ${nearestRes.key}（${fmt(nearestRes.tick)} 元）轉強`;
+        } else {
+          // ZONE_ABOVE_ALL
+          if (bias30 >= 0 && bias30 <= 4 && ctx.ma30FlatOrUp && (ctx.macdBull || ctx.oscShrink)) {
+            const plan = buildBuyPlan([
+              { val: supportsBelow[0]?.val, label: supportsBelow[0]?.key || '下方均線' },
+              { val: low20, label: '近20日低點' }
+            ]);
+            signal = 'buy'; targetLv = 1;
+            title = '📈 已站上三線且乖離不大，可右側切入「試單 1 成」';
+            desc = `股價站上全部三條均線且與 30T 乖離僅 +${bias30.toFixed(1)}%，30T 走平上彎，可先右側切入 1 成建立底倉。`;
+            buyRange = `${fmt(plan.buyLow)} ～ ${fmt(plan.buyHigh)} 元（限價單）`;
+            cancelCond = `明早開低破 ${fmt(plan.stopObj.price)} 元或跳空逾 ${fmt(plan.chaseLimit)} 元取消`;
+            stopText = `${fmt(plan.stopObj.price)} 元（${plan.stopObj.label}防守）`;
+            nextAdd = `站穩後量增轉強且大盤允許（上限 ${maxCap} 成），再逐步加至 3 成`;
+          } else {
+            const topSup = supportsBelow[0];
+            signal = 'watch'; targetLv = 0;
+            title = '👀 已站上三線但短線乖離偏大，暫不追高';
+            desc = `股價已站上三條均線，但與 30T 乖離達 +${bias30.toFixed(1)}%（或動能未配合），空手等拉回最高支撐 ${topSup.key}（${fmt(topSup.tick)}）附近再承接。`;
+            buyRange = `等拉回 ${topSup.key}（${fmt(topSup.tick)}～${fmt(roundToTick(topSup.val * 1.02, isEtf))}）附近有守再買`;
+            cancelCond = '短線過熱不追高';
+            nextAdd = `拉回守穩 ${topSup.key}（${fmt(topSup.tick)} 元）再切入`;
+          }
+        }
+      }
+      // ==================== 1成 試單 ====================
+      else if (level === 1) {
+        if (zone === 'ZONE_BELOW_30' && close < low20) {
+          signal = 'sell'; targetLv = 0;
+          title = `🚨 跌破近 20 日低點（${fmt(roundToTick(low20, isEtf))}），建議停損清倉（1成 → 0成）`;
+          desc = '試單部位在均線下方跌破防守低點，無條件停損出場，絕不凹單攤平。';
+          buyRange = '禁止買進與攤平';
+          cancelCond = '已觸發停損條件';
+          stopText = `已跌破近20日低點 ${fmt(roundToTick(low20, isEtf))} 元`;
+          nextAdd = '清倉後重新等待底部止跌結構';
+        } else if (isUnderwater) {
+          signal = 'hold'; targetLv = 1;
+          title = '🛡️ 帳面仍低於均價，嚴守紀律不向下攤平（續抱 1 成）';
+          desc = `目前現價（${fmt(close)}）低於你的平均成本（${fmt(avgCost)}），依「只向上加碼、不向下攤平」規則，先續抱 1 成並守好下方停損。`;
+          buyRange = '帳面虧損中，嚴禁向下攤平';
+          nextAdd = resistancesAbove.length
+            ? `等股價站回成本 ${fmt(avgCost)} 且站穩 ${resistancesAbove[0].key}（${fmt(resistancesAbove[0].tick)}）`
+            : `等股價站回平均成本（${fmt(avgCost)} 元）以上再評估加碼`;
+        } else if (zone === 'ZONE_BETWEEN' && ((resistancesAbove[0].val - close) / close) * 100 < 4) {
+          const nr = resistancesAbove[0];
+          const distPct = (((nr.val - close) / close) * 100).toFixed(1);
+          const def = pickValidStop(close, [{ val: ma30, label: '30T 黃線' }, { val: low20, label: '近20日低點' }]);
+          signal = 'watch'; targetLv = 1;
+          title = `👀 已站上 30T，但緊貼上方 ${nr.key} 壓力（僅差 ${distPct}%）— 續抱 1 成`;
+          desc = `頭上 ${nr.key}（${fmt(nr.tick)}）近在咫尺，此時加碼容易撞牆回落。先續抱 1 成，等帶量突破 ${nr.key} 或拉回測 30T 有守再加碼。`;
+          buyRange = `暫不追價加碼；等突破 ${nr.key}（${fmt(nr.tick)}）站穩再加`;
+          stopText = `${fmt(def.price)} 元（${def.label}防守）`;
+          nextAdd = `帶量站穩 ${nr.key}（${fmt(nr.tick)} 元）再加碼至 3 成`;
+        } else if (
+          (zone === 'ZONE_ABOVE_ALL' || (zone === 'ZONE_BETWEEN' && ((resistancesAbove[0].val - close) / close) * 100 >= 4)) &&
+          ctx.ma30FlatOrUp && ctx.macdBull && maxCap >= 3
+        ) {
+          const plan = buildBuyPlan([
+            { val: ma60 < close ? ma60 : null, label: '60T 季線' },
+            { val: ma30 < close ? ma30 : null, label: '30T 黃線' },
+            { val: low20, label: '近20日低點' }
+          ]);
+          signal = 'buy'; targetLv = 3;
+          title = '📈 站穩 30T 轉強！加碼 2 成 → 總水位 3 成';
+          desc = `股價站穩 30T 且均線走平上彎、MACD 偏多，符合右側加碼條件。防守價設在 ${fmt(plan.stopObj.price)}（${plan.stopObj.label}）。`;
+          buyRange = `${fmt(plan.buyLow)} ～ ${fmt(plan.buyHigh)} 元（限價單）`;
+          cancelCond = `明早開低破 ${fmt(plan.stopObj.price)} 元，或跳空逾 ${fmt(plan.chaseLimit)} 元取消`;
+          stopText = `${fmt(plan.stopObj.price)} 元（${plan.stopObj.label}防守）`;
+          nextAdd = resistancesAbove.length
+            ? `帶量站穩 ${resistancesAbove[0].key}（${fmt(resistancesAbove[0].tick)} 元）再加碼至 5 成`
+            : '站穩全部三線＋量增（大於10日均量）再加碼至 5 成';
+          if (avgCost === 0) {
+            extraNotes.push('⚠️ 未填平均成本：若你的實際均價高於現價，請勿向下攤平！');
           }
         } else {
-          targetLv = 1; tone = 'hold';
-          headline = '✅ 續抱 1 成觀察（嚴禁向下攤平）';
-          reason = `未站回 30T（${fmt(ma30R)} 元）前不加碼，停損死守近 20 日低點（${fmt(low20Ref)} 元）。`;
-          stopText = `${fmt(low20Ref)} 元（近 20 日低點防守）`;
+          signal = 'hold'; targetLv = 1;
+          title = '✅ 續抱 1 成觀察（嚴守防守線，不攤平）';
+          desc = maxCap < 3
+            ? '大盤處於空頭修正期，先維持 1 成觀望。'
+            : `尚未滿足站穩 30T（${fmt(ma30Tick)}）且 MACD 偏多條件，續抱觀察即可。`;
+          nextAdd = resistancesAbove.length
+            ? `站穩 ${resistancesAbove[0].key}（${fmt(resistancesAbove[0].tick)} 元）且 MACD 金叉`
+            : '等 30T 走平上彎＋MACD 翻多再加碼至 3 成';
         }
-      } else if (level === 3) {
-        if (s.below60 >= 3 && maBear) {
-          targetLv = 0; tone = 'sell';
-          headline = '🚨 連 3 日破 60T 且空頭排列！清倉 3 成 → 0 成';
-          reason = '波段結構轉空，資金全數收回現金或核心 ETF。';
-          stopText = `已跌破 60T（${fmt(ma60R)} 元）`;
-        } else if (s.below60 >= 3) {
-          targetLv = 1; tone = 'sell';
-          headline = '🔻 連 3 日破 60T！減碼至 1 成（賣 2 成）';
-          reason = '季線失守，降回試單水位觀察。';
-          stopText = `剩餘 1 成守前低 ${fmt(low20Ref)} 元`;
-        } else if (s.close > s.ma45 && s.close > s.ma60 && maxCap >= 5 && (avgCost === 0 || s.close >= avgCost)) {
-          targetLv = 5; tone = 'buy';
-          headline = '🚀 突破 45T / 60T！加碼 2 成 → 總水位 5 成';
-          reason = `站上雙均線反壓，趨勢成形，防守點設 45T（${fmt(ma45R)} 元）。`;
-          buyRange = `${fmt(roundTick(Math.max(s.ma45, s.ma60), isEtf))} ～ ${fmt(buyHigh)} 元（限價單）`;
-          cancelCond = `開低跌破 ${fmt(ma45R)} 元或跳空逾 ${fmt(chaseLimit)} 元取消`;
-          stopText = `${fmt(ma45R)} 元（45T 防守）`;
-          addText = `多頭排列回測 30T（${fmt(ma30R)} 元）有守再加至 8 成`;
-        } else {
-          targetLv = 3; tone = 'hold';
-          headline = '✅ 續抱 3 成，守穩 60T 季線';
-          reason = `目前大盤上限 ${maxCap} 成；等帶量站上 45T（${fmt(ma45R)}）與 60T（${fmt(ma60R)}）再動作。`;
-          stopText = `${fmt(ma60R)} 元（60T 季線防守）`;
-          addText = `帶量站穩 45T（${fmt(ma45R)}）與 60T（${fmt(ma60R)}）`;
+      }
+      // ==================== 3成 / 5成 / 8成 ====================
+      else {
+        if (level > maxCap) {
+          extraNotes.push(`⚠️ 目前持股 ${level} 成已高於大盤建議上限（${maxCap} 成），反彈請留意分批減碼降風險。`);
         }
-      } else if (level === 5) {
-        if (s.below60 >= 3) {
-          targetLv = 1; tone = 'sell';
-          headline = '🚨 連 3 日破 60T！大幅減碼 5 成 → 1 成';
-          reason = '季線跌破，保護既有獲利與本金。';
-          stopText = `已跌破 60T（${fmt(ma60R)} 元）`;
-        } else if (s.below45 >= 3 || (s.below30 >= 3 && s.dif !== null && s.macd9 !== null && s.dif < s.macd9)) {
-          targetLv = 3; tone = 'sell';
-          headline = '🔻 跌破 30T / 45T 轉弱！減碼 2 成 → 3 成';
-          reason = '中期動能轉弱，先減碼 2 成退守 60T。';
-          stopText = `剩餘 3 成改守 60T（${fmt(ma60R)} 元）`;
-        } else if (maBull && s.low <= s.ma30 * 1.03 && s.close >= s.ma30 && s.close > s.open && maxCap >= 8) {
-          targetLv = 8; tone = 'buy';
-          headline = '🔥 多頭排列回測 30T 有守！加碼 3 成 → 8 成滿倉';
-          reason = '主升段拉回有撐，打滿部位讓獲利奔跑。';
-          buyRange = `${fmt(ma30R)} ～ ${fmt(buyHigh)} 元（限價單）`;
-          cancelCond = `開低跌破 ${fmt(ma30R)} 元或跳空逾 ${fmt(chaseLimit)} 元取消`;
-          stopText = `${fmt(ma45R)} 元（45T 防守）`;
-          addText = '已達最高水位 8 成，改看停利線';
-        } else {
-          targetLv = 5; tone = 'hold';
-          headline = '✅ 續抱 5 成';
-          reason = `防守線設在 45T（${fmt(ma45R)} 元），等回測 30T 有守再決定是否加滿。`;
-          stopText = `${fmt(ma45R)} 元（45T 防守）`;
-          addText = `多頭排列回測 30T（${fmt(ma30R)} 元）收紅轉強加至 8 成`;
+
+        // 1. 優先檢查破線減碼 / 停利
+        if (ctx.below60 >= 3 && maBear && level === 3) {
+          signal = 'sell'; targetLv = 0;
+          title = '🚨 連 3 日破 60T 且空頭排列！建議清倉（3成 → 0成）';
+          desc = '波段結構正式轉空，依紀律出清收回資金。';
+          buyRange = '禁止買進';
+          stopText = `已跌破 60T（${fmt(ma60Tick)} 元）`;
+          nextAdd = '退回空手，等待下一輪底部結構';
+        } else if (ctx.below60 >= 3) {
+          signal = 'sell'; targetLv = 1;
+          title = `🚨 連 3 日收盤破 60T！大幅減碼至 1 成（賣 ${level - 1} 成）`;
+          desc = '60T 季線失守，收回大部分部位保護本金，僅留 1 成觀察前低。';
+          buyRange = '禁止買進';
+          stopText = `剩餘 1 成守近20日低點 ${fmt(roundToTick(low20, isEtf))} 元`;
+          nextAdd = '重新站回均線之上再考慮加回';
+        } else if ((level === 5 || level === 8) && ctx.below45 >= 3 && !ctx.ma30FlatOrUp) {
+          signal = 'sell'; targetLv = 3;
+          title = `🔻 連 3 日破 45T 且 30T 下彎！減碼至 3 成（賣 ${level - 3} 成）`;
+          desc = '中期趨勢轉弱，減碼降風險，剩餘 3 成退守 60T。';
+          buyRange = '禁止買進';
+          stopText = `${fmt(stopObj.price)} 元（${stopObj.label}防守）`;
+          nextAdd = '重新站穩 30T/45T 後再評估';
+        } else if (level === 8 && (bias30 >= 20 || ctx.below30 >= 3)) {
+          signal = 'sell'; targetLv = 5;
+          title = '💰 停利減碼 3 成（8成 → 5成）';
+          desc = bias30 >= 20
+            ? `與 30T 正乖離達 +${bias30.toFixed(1)}% 過熱，先鎖住 3 成獲利，其餘 5 成續抱波段。`
+            : '連 3 日收盤跌破 30T，先減碼 3 成鎖住獲利。';
+          buyRange = '已高檔減碼，不追高';
+          stopText = `${fmt(stopObj.price)} 元（${stopObj.label}防守）`;
+          nextAdd = '鎖利後維持 5 成觀察';
+        } else if (level === 5 && ctx.below30 >= 3 && !ctx.macdBull) {
+          signal = 'sell'; targetLv = 3;
+          title = '🔻 連 3 日破 30T 且 MACD 死叉！減碼至 3 成（賣 2 成）';
+          desc = '短線動能轉弱，先減碼 2 成保護獲利。';
+          buyRange = '禁止買進';
+          stopText = `${fmt(stopObj.price)} 元（${stopObj.label}防守）`;
+          nextAdd = '重新站回 30T 且 MACD 金叉再加回';
         }
-      } else if (level === 8) {
-        if (s.below60 >= 3) {
-          targetLv = 1; tone = 'sell';
-          headline = '🚨 連 3 日破 60T！減碼至 1 成';
-          reason = '大級別破線，收回大部分部位。';
-          stopText = `已跌破 60T（${fmt(ma60R)} 元）`;
-        } else if (s.below45 >= 3) {
-          targetLv = 3; tone = 'sell';
-          headline = '🔻 連 3 日破 45T！減碼至 3 成';
-          reason = '中期趨勢轉弱，退守 60T。';
-          stopText = `${fmt(ma60R)} 元（60T 防守）`;
-        } else if ((bias30 !== null && bias30 >= 15) || s.below30 >= 3) {
-          targetLv = 5; tone = 'sell';
-          headline = `💰 停利減碼 3 成（8成 → 5成）`;
-          reason = bias30 >= 15 ? `30T 正乖離達 +${bias30.toFixed(1)}%，先鎖住 3 成獲利。` : '連 3 日收盤跌破 30T，先鎖利 3 成。';
-          stopText = `剩餘 5 成改守 45T（${fmt(ma45R)} 元）`;
-        } else {
-          targetLv = 8; tone = 'hold';
-          headline = '✅ 續抱 8 成讓獲利奔跑';
-          reason = `未達乖離過熱或破 30T 前安心抱牢，移動停利守 30T（${fmt(ma30R)} 元）。`;
-          stopText = `${fmt(ma30R)} 元（30T 移動停利）`;
-          addText = '已達最高水位 8 成，不再加碼';
+        // 2. 檢查順勢加碼（需不虧損且不超過大盤上限）
+        else if (level === 3 && zone === 'ZONE_ABOVE_ALL' && ctx.volAbove10 && !isUnderwater && maxCap >= 5) {
+          const plan = buildBuyPlan([
+            { val: ma45 < close ? ma45 : null, label: '45T 藍線' },
+            { val: ma60 < close ? ma60 : null, label: '60T 季線' },
+            { val: low20, label: '近20日低點' }
+          ]);
+          signal = 'buy'; targetLv = 5;
+          title = '🚀 帶量站上全部三線！加碼 2 成 → 總水位 5 成';
+          desc = '站穩所有均線且量能放大，趨勢成形，順勢擴增至 5 成。';
+          buyRange = `${fmt(plan.buyLow)} ～ ${fmt(plan.buyHigh)} 元（限價單）`;
+          cancelCond = `明早開低破 ${fmt(plan.stopObj.price)} 元或跳空逾 ${fmt(plan.chaseLimit)} 元取消`;
+          stopText = `${fmt(plan.stopObj.price)} 元（${plan.stopObj.label}防守）`;
+          nextAdd = '多頭排列後回測 30T 有守收紅 K，且大盤多頭（上限8成）再加至 8 成';
+          if (avgCost === 0) extraNotes.push('⚠️ 未填平均成本：若實際均價高於現價，請勿向下攤平！');
+        } else if (
+          level === 5 && maBull && ctx.ma30FlatOrUp && ctx.ma45Up &&
+          low <= ma30 * 1.03 && close >= ma30 && close > open && !isUnderwater && maxCap >= 8
+        ) {
+          const plan = buildBuyPlan([
+            { val: ma30 < close ? ma30 : null, label: '30T 黃線' },
+            { val: ma45 < close ? ma45 : null, label: '45T 藍線' }
+          ]);
+          signal = 'buy'; targetLv = 8;
+          title = '🔥 多頭排列回測 30T 有守！加碼 3 成 → 8 成滿倉';
+          desc = '主升段回測 30T 支撐收紅轉強，且大盤處多頭順風期，打滿 8 成讓獲利奔跑。';
+          buyRange = `${fmt(plan.buyLow)} ～ ${fmt(plan.buyHigh)} 元（限價單）`;
+          cancelCond = `明早開低破 ${fmt(plan.stopObj.price)} 元或跳空逾 ${fmt(plan.chaseLimit)} 元取消`;
+          stopText = `${fmt(plan.stopObj.price)} 元（${plan.stopObj.label}防守）`;
+          nextAdd = '已達最高水位 8 成，改專注停利線';
+          if (avgCost === 0) extraNotes.push('⚠️ 未填平均成本：若實際均價高於現價，請勿向下攤平！');
+        }
+        // 3. 續抱
+        else {
+          signal = 'hold'; targetLv = level;
+          title = isUnderwater
+            ? `🛡️ 帳面低於均價，不向下攤平（續抱 ${level} 成）`
+            : `✅ 續抱 ${level} 成觀察`;
+          desc = level >= maxCap
+            ? `目前持股已達大盤建議上限（${maxCap} 成），暫不加碼，守好下方防守價即可。`
+            : `尚未觸發下一階加碼或減碼條件，防守點設在 ${fmt(stopObj.price)} 元（${stopObj.label}）。`;
+          if (level === 8) nextAdd = '已達最高水位 8 成，不再加碼';
         }
       }
 
       return {
-        tone, targetLv, headline, reason, alignText, alignClass, bias30,
-        buyRange, cancelCond, stopText, addText, tpText, maReady
+        signal, targetLv, title, desc,
+        alignText, alignClass, bias30,
+        buyRange, cancelCond, stopText, nextAdd,
+        srText: `壓：${resStr} ｜ 撐：${supStr}`,
+        tpText, extraNotes
       };
     }
 
-    function renderError(code, msg) {
-      el('resultContent').classList.add('hidden');
-      el('techCard').classList.add('hidden');
-      el('errorPanel').classList.remove('hidden');
-      el('resultCard').className = 'card card-accent watch';
-      el('errorMsg').textContent = `無法取得「${code}」的 FinMind 盤後日線（${msg}）。為避免假資料誤導，請改用手動輸入手機看盤數據。`;
-      el('srcBadge').textContent = '資料源：連線失敗（未產生假數據）';
+    // ================= 4. 畫面渲染 =================
+    function renderAll() {
+      if (!App.ctx) return;
+      const ctx = { ...App.ctx, level: App.level, avgCost: App.avgCost, regime: App.regime };
+      const res = evaluateStrategy(ctx);
+
+      $('errBox').classList.add('hidden');
+      $('resBody').classList.remove('hidden');
+      $('techCard').classList.remove('hidden');
+
+      $('resultCard').className = `card accent-${res.signal}`;
+      $('coreBanner').classList.toggle('hidden', !CORE_CODES.has(ctx.code));
+
+      $('nameBadge').textContent = ctx.name;
+      $('srcTag').textContent = ctx.sourceLabel;
+      $('resName').textContent = `${ctx.code} ${ctx.name}`;
+      $('resDate').textContent = ctx.date;
+      $('resAlign').className = `tag ${res.alignClass}`;
+      $('resAlign').textContent = res.alignText;
+      $('resFresh').textContent = ctx.freshLabel;
+
+      const diff = ctx.prevClose ? (ctx.close - ctx.prevClose) : 0;
+      const pct = ctx.prevClose ? (diff / ctx.prevClose) * 100 : 0;
+      const pCls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat');
+      const arrow = diff > 0 ? '▲ +' : (diff < 0 ? '▼ ' : '');
+      $('resPrice').textContent = fmt(ctx.close);
+      $('resPrice').className = `price-big ${pCls === 'flat' ? '' : pCls}`;
+      $('resChg').textContent = ctx.prevClose ? `${arrow}${diff.toFixed(2)} (${diff > 0 ? '+' : ''}${pct.toFixed(2)}%)` : '手動輸入';
+      $('resChg').className = `chg-box ${pCls}`;
+
+      $('curLvTxt').textContent = `${ctx.level}成`;
+      $('tarLvTxt').textContent = `${res.targetLv}成`;
+      $('cmdTitle').textContent = res.title;
+      $('cmdTitle').className = `cmd-title ${res.signal}`;
+      $('cmdDesc').textContent = res.desc;
+
+      $('rkBuy').textContent = res.buyRange;
+      $('rkCancel').textContent = res.cancelCond;
+      $('rkStopLabel').textContent = ctx.level > 0 ? '現有防守／停損價' : '買進後停損價';
+      $('rkStop').textContent = res.stopText;
+      $('rkAdd').textContent = res.nextAdd;
+      $('rkSR').textContent = res.srText;
+      $('rkTp').textContent = res.tpText;
+
+      // 帳面損益提示
+      const pnlEl = $('pnlNotice');
+      if (ctx.level > 0 && ctx.avgCost > 0) {
+        const pnlPct = ((ctx.close - ctx.avgCost) / ctx.avgCost) * 100;
+        const deepLoss = pnlPct <= -15 && !CORE_CODES.has(ctx.code);
+        pnlEl.className = `notice ${deepLoss ? 'danger' : 'info'}`;
+        pnlEl.textContent = `帳面未實現損益：${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%（均價 ${fmt(ctx.avgCost)} 元）${deepLoss ? '｜虧損逾 15%，嚴禁向下攤平，留意紀律汰換。' : ''}`;
+        pnlEl.classList.remove('hidden');
+      } else {
+        pnlEl.classList.add('hidden');
+      }
+
+      const extEl = $('extraNotice');
+      if (res.extraNotes.length) {
+        extEl.textContent = res.extraNotes.join(' ');
+        extEl.classList.remove('hidden');
+      } else {
+        extEl.classList.add('hidden');
+      }
+
+      // 技術面明細
+      const maFmt = (v) => {
+        if (v === null) return '—';
+        const b = ((ctx.close - v) / v) * 100;
+        return `${fmt(v)}（${ctx.close >= v ? '站上' : '跌破'} ${b >= 0 ? '+' : ''}${b.toFixed(1)}%）`;
+      };
+      $('tMa30').textContent = maFmt(ctx.ma30);
+      $('tMa45').textContent = maFmt(ctx.ma45);
+      $('tMa60').textContent = maFmt(ctx.ma60);
+      $('tWk').textContent = `${fmt(ctx.wma30)} / ${fmt(ctx.wma45)} / ${fmt(ctx.wma60)}`;
+      const macdTag = ctx.macdBull ? '金叉' : (ctx.oscShrink ? '縮腳' : '死叉');
+      $('tMacd').textContent = ctx.dif !== null
+        ? `${fmt(ctx.dif)} / ${fmt(ctx.macd9)} / ${ctx.osc > 0 ? '+' : ''}${fmt(ctx.osc)}（${macdTag}）`
+        : `手動設定（${macdTag}）`;
+      $('tVol').textContent = `${ctx.volLots !== null ? ctx.volLots + '張' : '—'} (5/10日:${ctx.vol5Lots ?? '—'}/${ctx.vol10Lots ?? '—'})｜20低:${fmt(ctx.low20)}`;
+      $('tBelow').textContent = `破 30T：${ctx.below30} 日 ｜ 破 45T：${ctx.below45} 日 ｜ 破 60T：${ctx.below60} 日`;
+
+      // 近 5 日 K 線
+      if (Array.isArray(ctx.recent5) && ctx.recent5.length) {
+        $('histCard').classList.remove('hidden');
+        $('histBody').innerHTML = ctx.recent5.map(b => `
+          <tr>
+            <td>${b.date.slice(5)}</td>
+            <td>${fmt(b.open)}</td>
+            <td>${fmt(b.high)}</td>
+            <td>${fmt(b.low)}</td>
+            <td class="${b.close >= b.open ? 'up' : 'down'}">${fmt(b.close)}</td>
+            <td>${Math.round(b.volume / 1000)}</td>
+          </tr>
+        `).join('');
+      } else {
+        $('histCard').classList.add('hidden');
+      }
     }
 
-    function renderSnapshot(s) {
-      State.currentSnap = s;
-      el('errorPanel').classList.add('hidden');
-      el('resultContent').classList.remove('hidden');
-      el('techCard').classList.remove('hidden');
+    function renderError(code, reason) {
+      App.ctx = null;
+      $('resBody').classList.add('hidden');
+      $('techCard').classList.add('hidden');
+      $('histCard').classList.add('hidden');
+      $('errBox').classList.remove('hidden');
+      $('resultCard').className = 'card accent-watch';
+      $('srcTag').textContent = '資料源：連線失敗（不產生假股價）';
+      $('errText').textContent = `無法取得「${code}」的 FinMind 盤後日線（${reason}）。為避免假資料誤導，請稍後重試或直接改用手動輸入看盤數據。`;
+    }
 
-      const ev = evaluateSnap(s, State.level, State.regime, State.avgCost);
-      const diff = s.close - s.prevClose;
-      const pct = s.prevClose ? (diff / s.prevClose) * 100 : 0;
-
-      el('nameChip').textContent = s.name;
-      el('srcBadge').textContent = s.sourceLabel;
-      el('resultCard').className = `card card-accent ${ev.tone}`;
-      el('resTitle').textContent = `${s.code} ${s.name}`;
-      el('resDate').textContent = s.date;
-      el('resAlign').className = `badge ${ev.alignClass}`;
-      el('resAlign').textContent = ev.alignText;
-      el('resFresh').className = `badge ${s.freshClass}`;
-      el('resFresh').textContent = s.freshLabel;
-
-      const pClass = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat');
-      const sign = diff > 0 ? '▲ +' : (diff < 0 ? '▼ ' : '');
-      el('resPrice').textContent = fmt(s.close);
-      el('resPrice').className = `big-price ${pClass === 'flat' ? '' : pClass}`;
-      el('resChange').textContent = `${sign}${diff.toFixed(2)} (${diff > 0 ? '+' : ''}${pct.toFixed(2)}%)`;
-      el('resChange').className = `chg-pill ${pClass}`;
-
-      el('resCurLv').textContent = `${State.level}成`;
-      el('resTarLv').textContent = `${ev.targetLv}成`;
-      el('resHeadline').textContent = ev.headline;
-      el('resHeadline').className = `action-headline ${ev.tone}`;
-      el('resReason').textContent = ev.reason;
-
-      el('rkBuy').textContent = ev.buyRange;
-      el('rkCancel').textContent = ev.cancelCond;
-      el('rkStop').textContent = ev.stopText;
-      el('rkAdd').textContent = ev.addText;
-      el('rkTp').textContent = ev.tpText;
-
-      // Conditional notes
-      const notePnl = el('notePnl');
-      if (State.avgCost > 0 && State.level > 0) {
-        const pnlPct = ((s.close - State.avgCost) / State.avgCost) * 100;
-        const isDeepLoss = pnlPct <= -15 && !CORE_SET.has(s.code);
-        notePnl.className = `note-box ${isDeepLoss ? 'red' : 'slate'}`;
-        notePnl.textContent = isDeepLoss
-          ? `未實現損益 ${pnlPct.toFixed(1)}%（均價 ${fmt(State.avgCost)}）｜虧損逾 15%，嚴禁向下攤平，留意破線紀律汰換。`
-          : `未實現損益 ${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%（均價 ${fmt(State.avgCost)}）`;
-        notePnl.classList.remove('hidden');
-      } else {
-        notePnl.classList.add('hidden');
-      }
-
-      const noteCore = el('noteCore');
-      if (CORE_SET.has(s.code)) {
-        noteCore.textContent = '核心長抱／權值標的，建議定期定額抱牢；波段訊號僅供輔助參考。';
-        noteCore.classList.remove('hidden');
-      } else {
-        noteCore.classList.add('hidden');
-      }
-
-      const noteFb = el('noteFallback');
-      if (s.isFallback) {
-        noteFb.textContent = '目前無法連線至 FinMind API，改顯示內建 7788（2026-12-17）對話紀錄範例，均線為 12/16 參考值，非即時行情。';
-        noteFb.classList.remove('hidden');
-      } else {
-        noteFb.classList.add('hidden');
-      }
-
-      // Tech details
-      el('tcDayMA').textContent = `${fmt(s.ma30)} / ${fmt(s.ma45)} / ${fmt(s.ma60)}`;
-      el('tcBias').textContent = ev.bias30 === null ? '—' : `${ev.bias30 >= 0 ? '+' : ''}${ev.bias30.toFixed(1)}%`;
-      el('tcWeekMA').textContent = `${fmt(s.wma30)} / ${fmt(s.wma45)} / ${fmt(s.wma60)}`;
-      el('tcMacd').textContent = `${fmt(s.dif)} / ${fmt(s.macd9)} / ${fmt(s.osc)}${s.oscNegativeShrink ? '（縮腳）' : ''}`;
-      el('tcBelow').textContent = `${s.below30} / ${s.below45} / ${s.below60} 日`;
-      el('tcVolLow').textContent = `${s.volLots !== null ? s.volLots + '張' : '—'} (5/10日:${s.vol5Lots ?? '—'}/${s.vol10Lots ?? '—'})｜低:${fmt(s.low20)}`;
+    // ================= 5. 大盤濾網與查詢流程 =================
+    function setRegime(r, infoText) {
+      App.regime = r;
+      document.querySelectorAll('.regime-btn').forEach(b => b.classList.toggle('active', b.dataset.regime === r));
+      const b = $('mktBadge');
+      if (r === 'bull') { b.className = 'tag bull'; b.textContent = '多頭順風期（上限 8 成）'; }
+      else if (r === 'chop') { b.className = 'tag warn'; b.textContent = '高檔震盪期（上限 5 成）'; }
+      else { b.className = 'tag bear'; b.textContent = '空頭修正期（上限 1～3 成）'; }
+      if (infoText) $('mktInfo').textContent = infoText;
+      if (App.ctx) renderAll();
     }
 
     async function loadTaiex() {
       try {
-        const bars = await fetchFinMindBars('TAIEX');
+        const bars = await fetchFinMindPrice('TAIEX', 150);
         const closes = bars.map(b => b.close);
         const i = bars.length - 1;
         const c = closes[i], ma20 = calcSMA(closes, i, 20), ma60 = calcSMA(closes, i, 60);
-        const r = c >= ma20 && c >= ma60 ? 'bull' : (c >= ma60 ? 'chop' : 'bear');
-        setRegime(r, `加權 ${Math.round(c).toLocaleString()}｜20MA ${Math.round(ma20).toLocaleString()}｜60MA ${Math.round(ma60).toLocaleString()}（${bars[i].date} FinMind）`);
+        const r = (c >= ma20 && c >= ma60) ? 'bull' : (c >= ma60 ? 'chop' : 'bear');
+        setRegime(r, `加權 ${Math.round(c).toLocaleString()}｜20MA ${Math.round(ma20).toLocaleString()}｜60MA ${Math.round(ma60).toLocaleString()}（${bars[i].date} 盤後）`);
       } catch (_) {
-        setRegime('bear', '尚未連線取得加權指數，可手動切換');
+        setRegime('bear', '目前無法取得加權指數盤後資料，已預設空頭上限 3 成（可手動切換）');
       }
     }
 
-    function setRegime(r, descOverride) {
-      State.regime = r;
-      document.querySelectorAll('.regime-btn').forEach(b => b.classList.toggle('active', b.dataset.regime === r));
-      const b = el('mktBadge');
-      if (r === 'bull') { b.className = 'badge bull'; b.textContent = '多頭順風期（上限 8 成）'; }
-      else if (r === 'chop') { b.className = 'badge warn'; b.textContent = '高檔震盪期（上限 5 成）'; }
-      else { b.className = 'badge bear'; b.textContent = '空頭修正期（上限 1～3 成）'; }
-      if (descOverride) el('mktDesc').textContent = descOverride;
-      if (State.currentSnap) renderSnapshot(State.currentSnap);
-    }
+    async function runDiagnose(rawCode, loadSavedPref = true) {
+      const code = normalizeCode(rawCode || $('tickerInput').value);
+      if (!code) return toast('請先輸入台股代號');
+      App.code = code;
+      $('tickerInput').value = code;
+      $('nameBadge').textContent = NAME_CACHE[code] || code;
+      if (loadSavedPref) applyTickerPrefs(code);
+      saveTickerPrefs(code, App.level, App.avgCost);
 
-    async function diagnose(rawCode) {
-      const code = normalizeCode(rawCode || el('tickerInput').value);
-      if (!code) return showToast('請輸入台股代號');
-      State.code = code;
-      el('tickerInput').value = code;
-      el('nameChip').textContent = NAME_MAP[code] || code;
-      document.querySelectorAll('.quick-pill').forEach(p => p.classList.toggle('active', p.dataset.code === code));
-
-      const btn = el('btnDiagnose');
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.code === code));
+      const btn = $('btnDiagnose');
       btn.disabled = true; btn.textContent = '查詢中';
 
       try {
-        // Optional Google Apps Script bridge if deployed inside GAS
-        if (window.google && window.google.script && window.google.script.run) {
-          el('srcBadge').textContent = '資料源：GAS 後端連線中…';
-        }
-        const bars = await fetchFinMindBars(code);
-        renderSnapshot(buildSnapshotFromBars(code, bars));
+        const [bars, name] = await Promise.all([
+          fetchFinMindPrice(code, 420),
+          tryFetchStockName(code)
+        ]);
+        App.ctx = buildContextFromBars(code, name, bars);
+        renderAll();
       } catch (err) {
-        if (code === '7788') {
-          renderSnapshot({ ...SNAPSHOT_7788 });
-          showToast('API 暫無法連線，顯示 7788 對話紀錄範例');
-        } else {
-          renderError(code, err.name === 'AbortError' ? '逾時' : err.message);
-        }
+        renderError(code, err.name === 'AbortError' ? '連線逾時' : err.message);
       } finally {
         btn.disabled = false; btn.textContent = '立即診斷';
       }
     }
 
-    function openManualModal(prefillCode) {
-      const s = State.currentSnap;
-      const code = prefillCode || State.code;
-      el('mCode').value = code;
-      el('mName').value = NAME_MAP[code] || (s && s.code === code ? s.name : '');
-      el('mDate').value = s && s.code === code ? s.date : new Date().toISOString().slice(0, 10);
-      el('mClose').value = s && s.code === code ? s.close : '';
-      el('mPrevClose').value = s && s.code === code ? s.prevClose : '';
-      el('mOpen').value = s && s.code === code ? s.open : '';
-      el('mHigh').value = s && s.code === code ? s.high : '';
-      el('mLow').value = s && s.code === code ? s.low : '';
-      el('mPrevLow').value = s && s.code === code ? s.prevLow : '';
-      el('mMa30').value = s && s.code === code && s.ma30 ? s.ma30.toFixed(2) : '';
-      el('mMa45').value = s && s.code === code && s.ma45 ? s.ma45.toFixed(2) : '';
-      el('mMa60').value = s && s.code === code && s.ma60 ? s.ma60.toFixed(2) : '';
-      el('mLow20').value = s && s.code === code && s.low20 ? s.low20 : '';
-      el('mVol').value = s && s.code === code && s.volLots !== null ? s.volLots : '';
-      el('mDif').value = s && s.code === code && s.dif !== null ? s.dif.toFixed(2) : '';
-      el('mMacd9').value = s && s.code === code && s.macd9 !== null ? s.macd9.toFixed(2) : '';
-      el('mOsc').value = s && s.code === code && s.osc !== null ? s.osc.toFixed(2) : '';
-      el('mB30').value = s && s.code === code ? s.below30 : 0;
-      el('mB45').value = s && s.code === code ? s.below45 : 0;
-      el('mB60').value = s && s.code === code ? s.below60 : 0;
-      el('mPrevShadow').checked = !!(s && s.code === code && s.prevLongShadow);
-      el('mOscShrink').checked = !!(s && s.code === code && s.oscNegativeShrink);
-      el('manualModal').classList.add('open');
-    }
-
-    function renderWatchlist(scanResults = {}) {
-      const box = el('watchList');
-      if (!State.watchlist.length) {
-        box.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:12px 0;">尚無自選股，點「★ 加入自選監控」新增</div>';
+    // ================= 6. 自選股、手動輸入與下載 =================
+    function renderWatchlist() {
+      const box = $('watchBox');
+      if (!App.watchlist.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px 0;">尚無自選股，點「★ 加入自選監控」即可儲存</div>';
         return;
       }
-      box.innerHTML = State.watchlist.map(w => {
-        const sr = scanResults[w.code];
-        const sub = sr ? sr.msg : `持股 ${w.level}成・點擊載入`;
+      box.innerHTML = App.watchlist.map(code => {
+        const pref = App.posMap[code] || { level: 0, avgCost: 0 };
+        const name = NAME_CACHE[code] || code;
+        const sub = `記憶水位：${pref.level}成${pref.avgCost > 0 ? `・均價 ${pref.avgCost}` : ''}`;
         return `
           <div class="watch-item">
-            <div class="watch-main" onclick="diagnoseFromWatch('${w.code}', ${w.level})">
-              <div class="watch-name">${w.code} ${w.name}</div>
+            <div class="watch-click" onclick="window._pickWatch('${code}')">
+              <div class="watch-title">${code} ${name}</div>
               <div class="watch-sub">${sub}</div>
             </div>
-            <div class="watch-btns">
-              <button class="mini-btn del" type="button" onclick="removeWatch('${w.code}')">刪</button>
-            </div>
+            <button class="btn-del" type="button" onclick="window._delWatch('${code}')">移除</button>
           </div>`;
       }).join('');
     }
 
-    window.diagnoseFromWatch = (code, lv) => {
-      setLevel(lv);
-      diagnose(code);
+    window._pickWatch = (code) => {
+      runDiagnose(code, true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.removeWatch = code => {
-      State.watchlist = State.watchlist.filter(w => w.code !== code);
-      localStorage.setItem('tw304560_watchlist_v2', JSON.stringify(State.watchlist));
+    window._delWatch = (code) => {
+      App.watchlist = App.watchlist.filter(c => c !== code);
+      try { localStorage.setItem(LS_KEYS.WATCH, JSON.stringify(App.watchlist)); } catch (_) {}
       renderWatchlist();
+      toast(`已移除 ${code}`);
     };
 
-    function setLevel(lv) {
-      State.level = Number(lv);
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.lv) === State.level));
+    function openManual() {
+      const c = App.ctx;
+      $('mCode').value = App.code;
+      $('mClose').value = c ? c.close : '';
+      $('mOpen').value = c ? c.open : '';
+      $('mHigh').value = c ? c.high : '';
+      $('mLow').value = c ? c.low : '';
+      $('mPrevLow').value = c ? c.prevLow : '';
+      $('mLow20').value = c ? c.low20 : '';
+      $('mMa30').value = c && c.ma30 ? c.ma30.toFixed(2) : '';
+      $('mMa45').value = c && c.ma45 ? c.ma45.toFixed(2) : '';
+      $('mMa60').value = c && c.ma60 ? c.ma60.toFixed(2) : '';
+      $('mPrevClose').value = c && c.prevClose ? c.prevClose : '';
+      $('mMa30Trend').value = (c && !c.ma30FlatOrUp) ? 'down' : 'up';
+      $('mMacdState').value = c ? (c.macdBull ? 'bull' : (c.oscShrink ? 'shrink' : 'bear')) : 'bull';
+      $('mPrevShadow').value = (c && c.prevLongShadow) ? '1' : '0';
+      $('manualModal').classList.add('open');
     }
 
+    function applyManual() {
+      const code = normalizeCode($('mCode').value) || App.code;
+      const close = Number($('mClose').value);
+      const ma30 = Number($('mMa30').value);
+      const ma45 = Number($('mMa45').value);
+      const ma60 = Number($('mMa60').value);
+      if (!close || !ma30 || !ma45 || !ma60) {
+        return toast('請填寫現價與 30T / 45T / 60T 均線');
+      }
+      const numOr = (id, fb) => ($('' + id).value !== '' && isFinite(Number($(id).value))) ? Number($(id).value) : fb;
+      const open = numOr('mOpen', close);
+      const high = numOr('mHigh', Math.max(open, close));
+      const low = numOr('mLow', Math.min(open, close));
+      const prevLow = numOr('mPrevLow', low);
+      const low20 = numOr('mLow20', prevLow);
+      const prevClose = numOr('mPrevClose', 0);
+      const macdState = $('mMacdState').value;
+      const tRange = high - low;
+      const tLower = Math.min(open, close) - low;
+
+      App.code = code;
+      $('tickerInput').value = code;
+      App.ctx = {
+        code,
+        name: NAME_CACHE[code] || code,
+        date: new Date().toISOString().slice(0, 10),
+        sourceLabel: '資料源：手動輸入看盤數據',
+        freshLabel: '手動輸入',
+        open, high, low, close, prevClose, prevLow, low20,
+        ma30, ma45, ma60,
+        ma30FlatOrUp: $('mMa30Trend').value === 'up',
+        ma45Up: $('mMa30Trend').value === 'up',
+        wma30: null, wma45: null, wma60: null,
+        dif: null, macd9: null, osc: null,
+        macdBull: macdState === 'bull',
+        oscShrink: macdState === 'shrink',
+        prevLongShadow: $('mPrevShadow').value === '1',
+        todayLongShadow: tRange > 0 && (tLower / tRange) >= 0.4,
+        volLots: null, vol5Lots: null, vol10Lots: null,
+        volAbove10: true,
+        below30: close < ma30 ? 3 : 0,
+        below45: close < ma45 ? 3 : 0,
+        below60: close < ma60 ? 3 : 0,
+        recent5: []
+      };
+      $('manualModal').classList.remove('open');
+      renderAll();
+      toast('已套用手動輸入數據');
+    }
+
+    function downloadIndexHtml() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('已下載 index.html（免改名可直接上傳 GitHub）');
+    }
+
+    // ================= 7. 初始化 =================
     function init() {
-      // Quick pills for all 7 holdings
-      const qRow = el('quickRow');
-      HOLDINGS.forEach(h => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quick-pill' + (h.code === '7788' ? ' active' : '');
-        btn.dataset.code = h.code;
-        btn.textContent = `${h.code} ${h.name}`;
-        btn.onclick = () => diagnose(h.code);
-        qRow.appendChild(btn);
+      loadStorage();
+
+      // 7 檔固定快捷膠囊
+      const qBox = $('quickChips');
+      PRESET_STOCKS.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.dataset.code = s.code;
+        b.textContent = `${s.code} ${s.short}`;
+        b.onclick = () => runDiagnose(s.code, true);
+        qBox.appendChild(b);
       });
 
-      // Watchlist from localStorage
-      try {
-        State.watchlist = JSON.parse(localStorage.getItem('tw304560_watchlist_v2') || 'null') || [
-          { code: '7788', name: '松川精密', level: 0 },
-          { code: '3030', name: '德律', level: 1 },
-          { code: '4573', name: '高明鐵', level: 1 }
-        ];
-      } catch (_) { State.watchlist = []; }
-      renderWatchlist();
-
-      // Bind events
-      el('btnDiagnose').onclick = () => diagnose();
-      el('tickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') diagnose(); });
-      el('costInput').addEventListener('input', () => {
-        State.avgCost = Number(el('costInput').value) || 0;
-        if (State.currentSnap) renderSnapshot(State.currentSnap);
-      });
-
-      document.querySelectorAll('.seg-btn').forEach(b => {
-        b.onclick = () => {
-          setLevel(b.dataset.lv);
-          if (State.currentSnap) renderSnapshot(State.currentSnap);
-        };
-      });
+      // 事件綁定
+      $('btnDiagnose').onclick = () => runDiagnose($('tickerInput').value, true);
+      $('tickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') runDiagnose($('tickerInput').value, true); });
 
       document.querySelectorAll('.regime-btn').forEach(b => {
         b.onclick = () => setRegime(b.dataset.regime);
       });
 
-      el('btnAddWatch').onclick = () => {
-        const code = normalizeCode(el('tickerInput').value || State.code);
-        const name = NAME_MAP[code] || code;
-        const found = State.watchlist.find(w => w.code === code);
-        if (found) { found.level = State.level; found.name = name; }
-        else State.watchlist.push({ code, name, level: State.level });
-        localStorage.setItem('tw304560_watchlist_v2', JSON.stringify(State.watchlist));
-        renderWatchlist();
-        showToast(`已儲存 ${code} ${name}（${State.level}成）`);
-      };
-
-      el('btnScanAll').onclick = async () => {
-        const btn = el('btnScanAll');
-        btn.disabled = true; btn.textContent = '掃描中…';
-        const results = {};
-        for (const w of State.watchlist) {
-          try {
-            const bars = await fetchFinMindBars(w.code);
-            const snap = buildSnapshotFromBars(w.code, bars);
-            const ev = evaluateSnap(snap, w.level, State.regime, 0);
-            results[w.code] = { msg: `${fmt(snap.close)}｜${ev.headline.slice(0, 18)}` };
-          } catch (_) {
-            results[w.code] = { msg: 'API 無法連線，請點擊手動輸入' };
-          }
-          await new Promise(r => setTimeout(r, 350));
-        }
-        renderWatchlist(results);
-        btn.disabled = false; btn.textContent = '一鍵掃描';
-        showToast('自選股掃描完成');
-      };
-
-      // Manual modal
-      el('btnOpenManual').onclick = () => openManualModal();
-      el('btnErrorManual').onclick = () => openManualModal(State.code);
-      el('btnCloseManual').onclick = () => el('manualModal').classList.remove('open');
-      el('btnApplyManual').onclick = () => {
-        const code = normalizeCode(el('mCode').value) || State.code;
-        const close = Number(el('mClose').value);
-        if (!close || !isFinite(close)) return showToast('請至少填寫有效的「現價/收盤」');
-        const numOrNull = id => el(id).value === '' ? null : Number(el(id).value);
-        const snap = {
-          code,
-          name: el('mName').value.trim() || NAME_MAP[code] || code,
-          date: el('mDate').value.trim() || new Date().toISOString().slice(0, 10),
-          close,
-          prevClose: numOrNull('mPrevClose') ?? close,
-          open: numOrNull('mOpen') ?? close,
-          high: numOrNull('mHigh') ?? close,
-          low: numOrNull('mLow') ?? close,
-          prevLow: numOrNull('mPrevLow') ?? (numOrNull('mLow') ?? close),
-          low20: numOrNull('mLow20') ?? (numOrNull('mPrevLow') ?? close),
-          ma30: numOrNull('mMa30'),
-          ma45: numOrNull('mMa45'),
-          ma60: numOrNull('mMa60'),
-          prevMa30: null,
-          wma30: null, wma45: null, wma60: null,
-          dif: numOrNull('mDif'),
-          macd9: numOrNull('mMacd9'),
-          osc: numOrNull('mOsc'),
-          volLots: numOrNull('mVol'),
-          vol5Lots: null, vol10Lots: null,
-          below30: Number(el('mB30').value) || 0,
-          below45: Number(el('mB45').value) || 0,
-          below60: Number(el('mB60').value) || 0,
-          prevLongShadow: el('mPrevShadow').checked,
-          oscNegativeShrink: el('mOscShrink').checked,
-          sourceLabel: '資料源：手動輸入數據',
-          freshLabel: '手動輸入',
-          freshClass: 'slate',
-          isFallback: false
+      document.querySelectorAll('.lv-btn').forEach(b => {
+        b.onclick = () => {
+          App.level = Number(b.dataset.lv);
+          document.querySelectorAll('.lv-btn').forEach(x => x.classList.toggle('active', Number(x.dataset.lv) === App.level));
+          saveTickerPrefs(App.code, App.level, App.avgCost);
+          renderWatchlist();
+          if (App.ctx) renderAll();
         };
-        State.code = code;
-        el('tickerInput').value = code;
-        el('manualModal').classList.remove('open');
-        renderSnapshot(snap);
-        showToast('已套用手動輸入數據');
+      });
+
+      $('costInput').addEventListener('input', () => {
+        App.avgCost = Number($('costInput').value) || 0;
+        saveTickerPrefs(App.code, App.level, App.avgCost);
+        renderWatchlist();
+        if (App.ctx) renderAll();
+      });
+
+      $('btnAddWatch').onclick = () => {
+        const code = normalizeCode($('tickerInput').value || App.code);
+        if (!code) return;
+        if (!App.watchlist.includes(code)) {
+          App.watchlist.unshift(code);
+          try { localStorage.setItem(LS_KEYS.WATCH, JSON.stringify(App.watchlist)); } catch (_) {}
+          renderWatchlist();
+          toast(`已加入自選監控：${code}`);
+        } else {
+          toast(`${code} 已在自選清單中`);
+        }
       };
 
-      // Download standalone HTML
-      el('btnDownload').onclick = () => {
-        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'taiwan-stock-304560-advisor.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('已下載 taiwan-stock-304560-advisor.html');
-      };
+      $('btnManual').onclick = openManual;
+      $('btnErrManual').onclick = openManual;
+      $('btnCloseManual').onclick = () => $('manualModal').classList.remove('open');
+      $('btnApplyManual').onclick = applyManual;
+      $('btnDownload').onclick = downloadIndexHtml;
 
-      // Auto init: TAIEX + 7788
+      renderWatchlist();
       loadTaiex();
-      diagnose('7788');
+      runDiagnose(App.code, true);
     }
 
     window.addEventListener('DOMContentLoaded', init);
   </script>
-</body>
-</html>
+
+</body></html>
