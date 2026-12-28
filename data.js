@@ -1,8 +1,8 @@
 const marketData = {
-    "update_time": "2026/12/25 22:22",
+    "update_time": "2026/12/29 01:21",
     "data_date": "未知",
     "net_buy": {
-        "value": "+223.79 億",
+        "value": "+34.23 億",
         "color": "red"
     },
     "oi_total": {
